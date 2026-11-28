@@ -1,1 +1,382 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoloBiz OS V4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202938}
+header{background:#b94b16;color:white;padding:17px}
+header h2{margin:0;font-size:22px}
+header small{opacity:.9}
+.container{max-width:1000px;margin:auto;padding:15px}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:14px;box-shadow:0 2px 9px #0000000c}
+h3{margin:0 0 13px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #d5dbe5;border-radius:8px;font-size:15px;background:white}
+button{border:0;border-radius:8px;padding:12px 16px;background:#bd501b;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#374151}
+button.danger{background:#c0392b}
+button.light{background:#fff0e8;color:#a54112}
+.auth{max-width:420px;margin:45px auto;padding:15px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
+.tabs button{white-space:nowrap;padding:10px 13px}
+.tabs button.active{background:#263548}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.stat{font-size:25px;font-weight:bold;color:#b94b16}
+.muted{color:#687386;font-size:13px}
+.item{border:1px solid #e4e8ef;padding:12px;border-radius:9px;margin:9px 0}
+.item strong{display:block;margin-bottom:5px}
+.hidden{display:none!important}
+#message{padding:10px;border-radius:8px;margin:10px 0;background:#fff1df;color:#88400e}
+#app{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>🟠 SoloBiz OS V4</h2>
+ <small>Smart Business Management System</small>
+</header>
+
+<div id="auth" class="auth">
+ <div class="card">
+  <h3 id="authTitle">दुकानदार Login</h3>
+  <div id="message">अपने अकाउंट से लॉगिन करें या नया अकाउंट बनाएँ।</div>
+  <input id="shopName" placeholder="दुकान का नाम (केवल Signup)" class="hidden">
+  <input id="ownerName" placeholder="आपका नाम (केवल Signup)" class="hidden">
+  <input id="email" type="email" placeholder="Email address">
+  <input id="password" type="password" placeholder="Password">
+  <button id="authBtn" style="width:100%">Login</button>
+  <p class="muted" id="toggleText">नया अकाउंट बनाना है?</p>
+  <button class="light" id="toggleBtn" style="width:100%">Create Account / Signup</button>
+  <p><button class="secondary" id="resetBtn" style="width:100%">Forgot Password</button></p>
+ </div>
+</div>
+
+<div id="app">
+ <div class="container">
+  <div class="card">
+   <div class="row">
+    <div><h3 id="welcome">My Business</h3><div class="muted" id="userEmail"></div></div>
+    <button class="secondary" id="logoutBtn">Logout</button>
+   </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+   <button class="active" data-tab="dashboard">Dashboard</button>
+   <button data-tab="customers">Customers</button>
+   <button data-tab="invoices">Invoices</button>
+   <button data-tab="quotations">Quotations</button>
+   <button data-tab="expenses">Expenses</button>
+   <button data-tab="reports">Reports</button>
+  </div>
+
+  <section id="dashboard" class="page">
+   <div class="row">
+    <div class="card"><div class="muted">Total Customers</div><div class="stat" id="sCustomers">0</div></div>
+    <div class="card"><div class="muted">Invoices</div><div class="stat" id="sInvoices">0</div></div>
+   </div>
+   <div class="row">
+    <div class="card"><div class="muted">Invoice Amount</div><div class="stat" id="sSales">₹0</div></div>
+    <div class="card"><div class="muted">Expenses</div><div class="stat" id="sExpenses">₹0</div></div>
+   </div>
+   <div class="card">
+    <h3>Business Overview</h3>
+    <p class="muted">आपका डेटा Firebase Cloud Firestore में आपके अकाउंट के अंदर सेव होगा।</p>
+   </div>
+  </section>
+
+  <section id="customers" class="page hidden">
+   <div class="card">
+    <h3>➕ नया Customer</h3>
+    <input id="cName" placeholder="Customer Name">
+    <input id="cPhone" placeholder="Mobile Number">
+    <input id="cAddress" placeholder="Address">
+    <button onclick="addRecord('customers')">Save Customer</button>
+   </div>
+   <div class="card"><h3>Customer List</h3><div id="customersList"></div></div>
+  </section>
+
+  <section id="invoices" class="page hidden">
+   <div class="card">
+    <h3>🧾 Create Invoice</h3>
+    <input id="iNumber" placeholder="Invoice Number">
+    <input id="iCustomer" placeholder="Customer Name">
+    <input id="iPhone" placeholder="Customer Mobile">
+    <input id="iItem" placeholder="Item / Product">
+    <div class="row">
+     <input id="iQty" type="number" min="1" placeholder="Quantity">
+     <input id="iRate" type="number" min="0" placeholder="Rate">
+    </div>
+    <select id="iGst">
+     <option value="0">GST 0%</option>
+     <option value="5">GST 5%</option>
+     <option value="12">GST 12%</option>
+     <option value="18">GST 18%</option>
+     <option value="28">GST 28%</option>
+    </select>
+    <button onclick="addInvoice()">Save Invoice</button>
+   </div>
+   <div class="card"><h3>Invoice Records</h3><div id="invoicesList"></div></div>
+  </section>
+
+  <section id="quotations" class="page hidden">
+   <div class="card">
+    <h3>📄 New Quotation</h3>
+    <input id="qNumber" placeholder="Quotation Number">
+    <input id="qCustomer" placeholder="Customer Name">
+    <input id="qItem" placeholder="Product / Service">
+    <div class="row">
+     <input id="qQty" type="number" min="1" placeholder="Quantity">
+     <input id="qRate" type="number" min="0" placeholder="Rate">
+    </div>
+    <button onclick="addQuotation()">Save Quotation</button>
+   </div>
+   <div class="card"><h3>Quotation Records</h3><div id="quotationsList"></div></div>
+  </section>
+
+  <section id="expenses" class="page hidden">
+   <div class="card">
+    <h3>💰 Add Expense</h3>
+    <input id="eTitle" placeholder="Expense Details">
+    <input id="eAmount" type="number" min="0" placeholder="Amount ₹">
+    <input id="eDate" type="date">
+    <button onclick="addRecord('expenses')">Save Expense</button>
+   </div>
+   <div class="card"><h3>Expense Records</h3><div id="expensesList"></div></div>
+  </section>
+
+  <section id="reports" class="page hidden">
+   <div class="card">
+    <h3>📊 Business Reports</h3>
+    <p>Total Customers: <b id="rCustomers">0</b></p>
+    <p>Total Invoices: <b id="rInvoices">0</b></p>
+    <p>Total Sales: <b id="rSales">₹0</b></p>
+    <p>Total Expenses: <b id="rExpenses">₹0</b></p>
+    <p>Estimated Balance: <b id="rBalance">₹0</b></p>
+   </div>
+  </section>
+ </div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ sendPasswordResetEmail,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+ getFirestore,doc,setDoc,collection,addDoc,deleteDoc,
+ onSnapshot,query,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCwSS04v72X7aUhrna9BA_D8u0y4EVUuw4",
+ authDomain:"solobiz-os-v4.firebaseapp.com",
+ projectId:"solobiz-os-v4",
+ storageBucket:"solobiz-os-v4.firebasestorage.app",
+ messagingSenderId:"1006226334225",
+ appId:"1:1006226334225:web:7cc1c5fc06e042b0d3c7b0",
+ measurementId:"G-F0EFY8VYK4"
+};
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
+
+let signup=false;
+let currentUser=null;
+let records={customers:[],invoices:[],quotations:[],expenses:[]};
+let unsubscribe=null;
+
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const showMessage=t=>$("message").textContent=t;
+
+$("toggleBtn").onclick=()=>{
+ signup=!signup;
+ $("shopName").classList.toggle("hidden",!signup);
+ $("ownerName").classList.toggle("hidden",!signup);
+ $("authTitle").textContent=signup?"नया दुकानदार अकाउंट":"दुकानदार Login";
+ $("authBtn").textContent=signup?"Create Account":"Login";
+ $("toggleBtn").textContent=signup?"Back to Login":"Create Account / Signup";
+ $("toggleText").textContent=signup?"पहले से अकाउंट है?":"नया अकाउंट बनाना है?";
+ showMessage("अपनी जानकारी भरें।");
+};
+
+$("authBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ if(!email||password.length<6){showMessage("सही Email और कम से कम 6 अक्षर का Password भरें।");return}
+ try{
+  $("authBtn").disabled=true;
+  if(signup){
+   const shop=$("shopName").value.trim();
+   const owner=$("ownerName").value.trim();
+   if(!shop||!owner)throw Error("दुकान और मालिक का नाम भरें।");
+   const result=await createUserWithEmailAndPassword(auth,email,password);
+   await setDoc(doc(db,"users",result.user.uid),{
+    shopName:shop,ownerName:owner,email:email,createdAt:serverTimestamp()
+   });
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+  }
+ }catch(e){showMessage(errorText(e))}
+ finally{$("authBtn").disabled=false}
+};
+
+$("resetBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email){showMessage("पहले Email भरें।");return}
+ try{await sendPasswordResetEmail(auth,email);showMessage("Password reset link आपके Email पर भेज दिया गया है।")}
+ catch(e){showMessage(errorText(e))}
+};
+
+function errorText(e){
+ const m={
+ "auth/email-already-in-use":"यह Email पहले से रजिस्टर है।",
+ "auth/invalid-email":"Email सही नहीं है।",
+ "auth/weak-password":"Password कम से कम 6 अक्षर का रखें।",
+ "auth/invalid-credential":"Email या Password गलत है।",
+ "auth/network-request-failed":"Internet connection जाँचें।",
+ "permission-denied":"Firestore Rules में अनुमति नहीं मिली।"
+ };
+ return m[e.code]||e.message||"कुछ समस्या आई।";
+}
+
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ if(unsubscribe){unsubscribe();unsubscribe=null}
+ currentUser=user;
+ $("auth").style.display=user?"none":"block";
+ $("app").style.display=user?"block":"none";
+ if(!user)return;
+ $("userEmail").textContent=user.email;
+ try{
+  const snap=await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+  const profile=await snap.getDoc(doc(db,"users",user.uid));
+  $("welcome").textContent=profile.exists()?profile.data().shopName:"My Business";
+  listenRecords();
+ }catch(e){alert(errorText(e))}
+});
+
+function listenRecords(){
+ const ref=collection(db,"users",currentUser.uid,"records");
+ unsubscribe=onSnapshot(ref,snapshot=>{
+  records={customers:[],invoices:[],quotations:[],expenses:[]};
+  snapshot.forEach(d=>{
+   const x={id:d.id,...d.data()};
+   if(records[x.type])records[x.type].push(x);
+  });
+  renderAll();
+ },e=>showMessage(errorText(e)));
+}
+
+window.addRecord=async type=>{
+ if(!currentUser)return;
+ let data={type,createdAt:serverTimestamp()};
+ if(type==="customers"){
+  data.name=$("cName").value.trim();
+  data.phone=$("cPhone").value.trim();
+  data.address=$("cAddress").value.trim();
+  if(!data.name){alert("Customer का नाम भरें");return}
+ }else{
+  data.title=$("eTitle").value.trim();
+  data.amount=Number($("eAmount").value);
+  data.date=$("eDate").value;
+  if(!data.title||data.amount<=0){alert("Expense विवरण और सही Amount भरें");return}
+ }
+ try{
+  await addDoc(collection(db,"users",currentUser.uid,"records"),data);
+  ["cName","cPhone","cAddress","eTitle","eAmount","eDate"].forEach(id=>{if($(id))$(id).value=""});
+ }catch(e){alert(errorText(e))}
+};
+
+window.addInvoice=async()=>{
+ const qty=Number($("iQty").value),rate=Number($("iRate").value);
+ if(!$("iCustomer").value.trim()||!$("iItem").value.trim()||qty<=0||rate<0){alert("सभी जरूरी जानकारी भरें");return}
+ const subtotal=qty*rate,gst=Number($("iGst").value),total=subtotal+(subtotal*gst/100);
+ await saveSpecial("invoices",{
+  number:$("iNumber").value||"INV-"+Date.now(),
+  customer:$("iCustomer").value,item:$("iItem").value,
+  phone:$("iPhone").value,qty,rate,gst,total
+ });
+};
+
+window.addQuotation=async()=>{
+ const qty=Number($("qQty").value),rate=Number($("qRate").value);
+ if(!$("qCustomer").value.trim()||!$("qItem").value.trim()||qty<=0||rate<0){alert("सभी जरूरी जानकारी भरें");return}
+ await saveSpecial("quotations",{
+  number:$("qNumber").value||"QUO-"+Date.now(),
+  customer:$("qCustomer").value,item:$("qItem").value,
+  qty,rate,total:qty*rate
+ });
+};
+
+async function saveSpecial(type,data){
+ try{
+  await addDoc(collection(db,"users",currentUser.uid,"records"),{
+   type,...data,createdAt:serverTimestamp()
+  });
+  document.querySelectorAll("#"+type+" input").forEach(x=>x.value="");
+ }catch(e){alert(errorText(e))}
+}
+
+window.removeRecord=async id=>{
+ if(!confirm("क्या आप इस रिकॉर्ड को हटाना चाहते हैं?"))return;
+ try{await deleteDoc(doc(db,"users",currentUser.uid,"records",id))}
+ catch(e){alert(errorText(e))}
+};
+
+function renderList(type){
+ const el=$(type+"List");
+ el.innerHTML="";
+ if(!records[type].length){el.innerHTML='<p class="muted">अभी कोई रिकॉर्ड नहीं है।</p>';return}
+ records[type].slice().reverse().forEach(x=>{
+  const div=document.createElement("div");
+  div.className="item";
+  let title=x.name||x.customer||x.title||x.item||x.number||"Record";
+  let detail=type==="customers"?
+   [x.phone,x.address].filter(Boolean).join(" • "):
+   type==="invoices"||type==="quotations"?
+   `${x.item||""} • Qty ${x.qty} • ${money(x.total)}`:
+   `${x.date||""} • ${money(x.amount)}`;
+  const strong=document.createElement("strong");strong.textContent=title;
+  const p=document.createElement("p");p.className="muted";p.textContent=detail;
+  const btn=document.createElement("button");btn.className="danger";btn.textContent="Delete";
+  btn.onclick=()=>removeRecord(x.id);
+  div.append(strong,p,btn);el.append(div);
+ });
+}
+
+function renderAll(){
+ Object.keys(records).forEach(renderList);
+ const sales=records.invoices.reduce((a,x)=>a+Number(x.total||0),0);
+ const expenses=records.expenses.reduce((a,x)=>a+Number(x.amount||0),0);
+ $("sCustomers").textContent=records.customers.length;
+ $("sInvoices").textContent=records.invoices.length;
+ $("sSales").textContent=money(sales);
+ $("sExpenses").textContent=money(expenses);
+ $("rCustomers").textContent=records.customers.length;
+ $("rInvoices").textContent=records.invoices.length;
+ $("rSales").textContent=money(sales);
+ $("rExpenses").textContent=money(expenses);
+ $("rBalance").textContent=money(sales-expenses);
+}
+
+$("tabs").querySelectorAll("button").forEach(btn=>{
+ btn.onclick=()=>{
+  $("tabs").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  $(btn.dataset.tab).classList.remove("hidden");
+ };
+});
+</script>
+</body>
+</html>
+
