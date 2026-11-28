@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,76 +5,293 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f97316">
 <title>SoloBiz OS V4</title>
+
 <style>
-:root{--orange:#f97316;--dark:#172033;--bg:#f4f6fa;--white:#fff;--muted:#64748b;--green:#15803d;--red:#dc2626}
+:root{
+ --orange:#f97316;
+ --dark:#172033;
+ --bg:#f4f6fa;
+ --white:#fff;
+ --muted:#64748b;
+ --green:#15803d;
+ --red:#dc2626
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--dark)}
-header{background:var(--orange);color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-header h2{margin:0;font-size:21px}
-button{border:0;border-radius:9px;padding:11px 14px;background:var(--orange);color:white;font-weight:bold;cursor:pointer}
+
+body{
+ margin:0;
+ background:var(--bg);
+ font-family:Arial,sans-serif;
+ color:var(--dark)
+}
+
+/* CENTER HEADER */
+header{
+ background:var(--orange);
+ color:white;
+ padding:16px 90px 16px 16px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:90px;
+ position:relative;
+ text-align:center
+}
+
+.header-brand{
+ text-align:center;
+ width:100%
+}
+
+header h2{
+ margin:0;
+ font-size:22px;
+ text-align:center
+}
+
+.header-brand .small{
+ color:white;
+ text-align:center;
+ margin-top:5px
+}
+
+.logout-btn{
+ position:absolute;
+ right:12px;
+ top:50%;
+ transform:translateY(-50%);
+ background:#334155;
+ padding:9px 11px;
+ font-size:13px
+}
+
+button{
+ border:0;
+ border-radius:9px;
+ padding:11px 14px;
+ background:var(--orange);
+ color:white;
+ font-weight:bold;
+ cursor:pointer
+}
+
 button.secondary{background:#334155}
 button.danger{background:#dc2626}
 button.green{background:#15803d}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0 12px;font-size:15px;background:white}
-label{font-size:13px;font-weight:bold}
-.card{background:white;margin:12px;padding:15px;border-radius:13px;box-shadow:0 2px 8px #0000000b}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{padding:14px;background:#fff7ed;border-radius:10px}
-.stat b{display:block;font-size:20px;margin-top:5px;overflow-wrap:anywhere}
-nav{display:flex;overflow-x:auto;gap:7px;padding:10px;background:white;position:sticky;top:0;z-index:5}
-nav button{white-space:nowrap;padding:10px 12px}
+
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ margin:6px 0 12px;
+ font-size:15px;
+ background:white
+}
+
+label{
+ font-size:13px;
+ font-weight:bold
+}
+
+.card{
+ background:white;
+ margin:12px;
+ padding:15px;
+ border-radius:13px;
+ box-shadow:0 2px 8px #0000000b
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px
+}
+
+.stat{
+ padding:14px;
+ background:#fff7ed;
+ border-radius:10px
+}
+
+.stat b{
+ display:block;
+ font-size:20px;
+ margin-top:5px;
+ overflow-wrap:anywhere
+}
+
+nav{
+ display:flex;
+ overflow-x:auto;
+ gap:7px;
+ padding:10px;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:5
+}
+
+nav button{
+ white-space:nowrap;
+ padding:10px 12px
+}
+
 nav button.active{background:#9a3412}
-.page{display:none;padding:4px 0 25px}
+
+.page{
+ display:none;
+ padding:4px 0 25px
+}
+
 .page.active{display:block}
-.item{border:1px solid #e2e8f0;border-radius:10px;padding:12px;margin:10px 0}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1;min-width:0}
-.small{font-size:12px;color:var(--muted)}
+
+.item{
+ border:1px solid #e2e8f0;
+ border-radius:10px;
+ padding:12px;
+ margin:10px 0
+}
+
+.row{
+ display:flex;
+ gap:8px;
+ align-items:center
+}
+
+.row>*{
+ flex:1;
+ min-width:0
+}
+
+.small{
+ font-size:12px;
+ color:var(--muted)
+}
+
 .muted{color:var(--muted)}
+
 .hidden{display:none!important}
-hr{border:0;border-top:1px solid #e2e8f0;margin:15px 0}
+
+hr{
+ border:0;
+ border-top:1px solid #e2e8f0;
+ margin:15px 0
+}
+
 h3{margin-top:5px}
-#authBox{max-width:430px;margin:35px auto}
-#app{max-width:900px;margin:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
+
+#authBox{
+ max-width:430px;
+ margin:35px auto
+}
+
+#app{
+ max-width:900px;
+ margin:auto
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ font-size:13px
+}
+
+td,th{
+ padding:9px;
+ border-bottom:1px solid #e2e8f0;
+ text-align:left
+}
+
 .tablewrap{overflow-x:auto}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.logo{max-width:90px;max-height:70px;object-fit:contain}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.actions{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-top:10px
+}
+
+.logo{
+ max-width:90px;
+ max-height:70px;
+ object-fit:contain
+}
+
+/* FIREBASE STATUS CENTER */
+#syncStatus{
+ text-align:center;
+ display:block;
+ padding:12px;
+ margin:14px 0 0;
+ background:#f0fdf4;
+ color:#166534;
+ border-radius:9px;
+ font-weight:bold
+}
+
+@media(min-width:700px){
+ .grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))
+ }
+}
 </style>
 </head>
+
 <body>
 
+<!-- LOGIN BOX -->
 <div id="authBox" class="card">
+
 <h2>🟠 SoloBiz OS V4</h2>
 <p class="muted">अपना बिजनेस अकाउंट खोलें</p>
+
 <div id="signupFields" class="hidden">
+
 <label>दुकान / बिजनेस का नाम</label>
 <input id="shopName" placeholder="Business Name">
+
 <label>मालिक का नाम</label>
 <input id="ownerName" placeholder="Owner Name">
+
 </div>
+
 <label>Email</label>
 <input id="email" type="email" placeholder="Email">
+
 <label>Password</label>
 <input id="password" type="password" placeholder="Password">
+
 <button id="loginBtn" onclick="login()">Login</button>
+
 <button class="secondary" onclick="toggleSignup()">नया अकाउंट</button>
+
 <button class="secondary" onclick="resetPassword()">पासवर्ड भूल गए?</button>
+
 <p id="authMsg" class="small"></p>
+
 </div>
 
+
+<!-- MAIN APP -->
 <div id="app" class="hidden">
+
 <header>
-<div>
-<h2>🟠 SoloBiz OS V4</h2>
-<div id="headerShop" class="small" style="color:white"></div>
-</div>
-<button class="secondary" onclick="logout()">Logout</button>
+
+ <div class="header-brand">
+  <h2>🟠 SoloBiz OS V4</h2>
+  <div id="headerShop" class="small"></div>
+ </div>
+
+ <button class="logout-btn" onclick="logout()">Logout</button>
+
 </header>
 
+
+<!-- NAVIGATION -->
 <nav id="nav">
+
 <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
 <button onclick="showPage('profile',this)">Profile</button>
 <button onclick="showPage('customers',this)">Customers</button>
@@ -84,153 +300,366 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 <button onclick="showPage('expenses',this)">Expenses</button>
 <button onclick="showPage('reports',this)">Reports</button>
 <button onclick="showPage('backup',this)">Backup</button>
+
 </nav>
 
+
+<!-- DASHBOARD -->
 <section id="dashboard" class="page active">
+
 <div class="card">
+
 <h3>Business Dashboard</h3>
+
 <div class="grid">
-<div class="stat">कुल बिक्री <b id="dSales">₹0</b></div>
-<div class="stat">कुल खर्च <b id="dExpenses">₹0</b></div>
-<div class="stat">अनुमानित लाभ <b id="dProfit">₹0</b></div>
-<div class="stat">कुल ग्राहक <b id="dCustomers">0</b></div>
-<div class="stat">कुल Invoice <b id="dInvoices">0</b></div>
-<div class="stat">बाकी पेमेंट <b id="dDue">₹0</b></div>
+
+<div class="stat">
+कुल बिक्री
+<b id="dSales">₹0</b>
 </div>
-<p id="syncStatus" class="small">Firebase से कनेक्ट हो रहा है...</p>
+
+<div class="stat">
+कुल खर्च
+<b id="dExpenses">₹0</b>
 </div>
+
+<div class="stat">
+अनुमानित लाभ
+<b id="dProfit">₹0</b>
+</div>
+
+<div class="stat">
+कुल ग्राहक
+<b id="dCustomers">0</b>
+</div>
+
+<div class="stat">
+कुल Invoice
+<b id="dInvoices">0</b>
+</div>
+
+<div class="stat">
+बाकी पेमेंट
+<b id="dDue">₹0</b>
+</div>
+
+</div>
+
+<p id="syncStatus" class="small">
+Firebase से कनेक्ट हो रहा है...
+</p>
+
+</div>
+
 <div class="card">
+
 <h3>हाल के इनवॉइस</h3>
 <div id="recentInvoices"></div>
+
 </div>
+
 </section>
 
+
+<!-- PROFILE -->
 <section id="profile" class="page">
+
 <div class="card">
+
 <h3>Business Profile</h3>
-<label>Business Name</label><input id="pName">
-<label>Owner Name</label><input id="pOwner">
-<label>Phone</label><input id="pPhone">
-<label>Email</label><input id="pEmail">
-<label>Address</label><textarea id="pAddress"></textarea>
-<label>Website</label><input id="pWebsite">
-<label>Business Logo</label><input id="pLogoFile" type="file" accept="image/*">
+
+<label>Business Name</label>
+<input id="pName">
+
+<label>Owner Name</label>
+<input id="pOwner">
+
+<label>Phone</label>
+<input id="pPhone">
+
+<label>Email</label>
+<input id="pEmail">
+
+<label>Address</label>
+<textarea id="pAddress"></textarea>
+
+<label>Website</label>
+<input id="pWebsite">
+
+<label>Business Logo</label>
+<input id="pLogoFile" type="file" accept="image/*">
+
 <img id="logoPreview" class="logo hidden">
+
 <label>Currency</label>
+
 <select id="currency">
-<option value="INR">INR ₹</option><option value="USD">USD $</option>
-<option value="EUR">EUR €</option><option value="GBP">GBP £</option>
-<option value="AED">AED</option><option value="SAR">SAR</option>
-<option value="CAD">CAD</option><option value="AUD">AUD</option>
-<option value="BDT">BDT</option><option value="PKR">PKR</option>
-<option value="NPR">NPR</option><option value="LKR">LKR</option>
-<option value="JPY">JPY</option><option value="SGD">SGD</option>
+
+<option value="INR">INR ₹</option>
+<option value="USD">USD $</option>
+<option value="EUR">EUR €</option>
+<option value="GBP">GBP £</option>
+<option value="AED">AED</option>
+<option value="SAR">SAR</option>
+<option value="CAD">CAD</option>
+<option value="AUD">AUD</option>
+<option value="BDT">BDT</option>
+<option value="PKR">PKR</option>
+<option value="NPR">NPR</option>
+<option value="LKR">LKR</option>
+<option value="JPY">JPY</option>
+<option value="SGD">SGD</option>
+
 </select>
+
 <button onclick="saveProfile()">Save Business Profile</button>
+
 </div>
 </section>
 
+
+<!-- CUSTOMERS -->
 <section id="customers" class="page">
+
 <div class="card">
+
 <h3>Add Customer</h3>
-<label>Name</label><input id="cName" placeholder="Customer name">
-<label>Email</label><input id="cEmail" type="email">
-<label>Phone / WhatsApp</label><input id="cPhone">
-<label>Address</label><input id="cAddress">
+
+<label>Name</label>
+<input id="cName" placeholder="Customer name">
+
+<label>Email</label>
+<input id="cEmail" type="email">
+
+<label>Phone / WhatsApp</label>
+<input id="cPhone">
+
+<label>Address</label>
+<input id="cAddress">
+
 <button onclick="addCustomer()">Add Customer</button>
+
 </div>
+
 <div class="card">
+
 <h3>Customers List</h3>
+
 <input id="customerSearch" placeholder="Search customer..." oninput="renderCustomers()">
+
 <div id="customerList"></div>
+
 </div>
+
 </section>
 
+
+<!-- INVOICE -->
 <section id="invoice" class="page">
+
 <div class="card">
+
 <h3>Create Invoice</h3>
-<label>Customer</label><input id="iCustomer" list="customerOptions" placeholder="Customer name">
+
+<label>Customer</label>
+<input id="iCustomer" list="customerOptions" placeholder="Customer name">
+
 <datalist id="customerOptions"></datalist>
-<label>Phone</label><input id="iPhone">
+
+<label>Phone</label>
+<input id="iPhone">
+
 <div class="row">
-<div><label>Invoice Number</label><input id="iNumber"></div>
-<div><label>Date</label><input id="iDate" type="date"></div>
+
+<div>
+<label>Invoice Number</label>
+<input id="iNumber">
 </div>
+
+<div>
+<label>Date</label>
+<input id="iDate" type="date">
+</div>
+
+</div>
+
 <h3>Items</h3>
+
 <div id="invoiceItems"></div>
+
 <button class="secondary" onclick="addInvoiceItem()">+ Add Item</button>
+
 <label>GST Rate</label>
+
 <select id="iGst" onchange="calculateInvoice()">
-<option value="0">0%</option><option value="5">5%</option>
-<option value="12">12%</option><option value="18" selected>18%</option>
+<option value="0">0%</option>
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
 <option value="28">28%</option>
 </select>
-<div id="invoiceTotal" class="item">Subtotal: 0<br>GST: 0<br><b>Total: 0</b></div>
-<button onclick="addInvoice()">Save Invoice</button>
+
+<div id="invoiceTotal" class="item">
+Subtotal: 0<br>
+GST: 0<br>
+<b>Total: 0</b>
 </div>
+
+<button onclick="addInvoice()">Save Invoice</button>
+
+</div>
+
 <div class="card">
+
 <h3>Invoice Records</h3>
 <div id="invoiceList"></div>
+
 </div>
+
 </section>
 
+
+<!-- QUOTATION -->
 <section id="quotation" class="page">
+
 <div class="card">
+
 <h3>Create Quotation</h3>
-<label>Customer</label><input id="qCustomer" list="customerOptions">
-<label>Quotation Number</label><input id="qNumber">
-<label>Date</label><input id="qDate" type="date">
-<label>Item / Service</label><input id="qItem">
+
+<label>Customer</label>
+<input id="qCustomer" list="customerOptions">
+
+<label>Quotation Number</label>
+<input id="qNumber">
+
+<label>Date</label>
+<input id="qDate" type="date">
+
+<label>Item / Service</label>
+<input id="qItem">
+
 <div class="row">
-<div><label>Quantity</label><input id="qQty" type="number" value="1"></div>
-<div><label>Rate</label><input id="qRate" type="number"></div>
+
+<div>
+<label>Quantity</label>
+<input id="qQty" type="number" value="1">
 </div>
+
+<div>
+<label>Rate</label>
+<input id="qRate" type="number">
+</div>
+
+</div>
+
 <button onclick="addQuotation()">Save Quotation</button>
+
 </div>
-<div class="card"><h3>Quotation Records</h3><div id="quotationList"></div></div>
+
+<div class="card">
+<h3>Quotation Records</h3>
+<div id="quotationList"></div>
+</div>
+
 </section>
 
+
+<!-- EXPENSES -->
 <section id="expenses" class="page">
+
 <div class="card">
+
 <h3>Add Expense</h3>
-<label>Description</label><input id="eDescription">
-<label>Amount</label><input id="eAmount" type="number">
-<label>Date</label><input id="eDate" type="date">
+
+<label>Description</label>
+<input id="eDescription">
+
+<label>Amount</label>
+<input id="eAmount" type="number">
+
+<label>Date</label>
+<input id="eDate" type="date">
+
 <button onclick="addExpense()">Save Expense</button>
+
 </div>
-<div class="card"><h3>Expense Records</h3><div id="expenseList"></div></div>
+
+<div class="card">
+<h3>Expense Records</h3>
+<div id="expenseList"></div>
+</div>
+
 </section>
 
+
+<!-- REPORTS -->
 <section id="reports" class="page">
+
 <div class="card">
+
 <h3>Business Reports</h3>
 <div id="reportContent"></div>
+
 </div>
+
 </section>
 
+
+<!-- BACKUP -->
 <section id="backup" class="page">
+
 <div class="card">
+
 <h3>Backup & Restore</h3>
-<p class="small">अपने बिजनेस रिकॉर्ड की JSON बैकअप फाइल डाउनलोड करें। Restore करने पर पुराने रिकॉर्ड हटेंगे नहीं।</p>
+
+<p class="small">
+अपने बिजनेस रिकॉर्ड की JSON बैकअप फाइल डाउनलोड करें।
+Restore करने पर पुराने रिकॉर्ड हटेंगे नहीं।
+</p>
+
 <button onclick="downloadBackup()">Download Backup</button>
+
 <hr>
+
 <label>Restore JSON Backup</label>
 <input type="file" id="restoreFile" accept=".json,application/json">
+
 <button class="secondary" onclick="restoreBackup()">Restore Backup</button>
-</div>
-</section>
+
 </div>
 
+</section>
+
+</div>
+
+
+<!-- FIREBASE SCRIPT -->
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
 import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- sendPasswordResetEmail,signOut,onAuthStateChanged
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ signOut,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 import {
- getFirestore,doc,setDoc,getDoc,collection,addDoc,deleteDoc,
- onSnapshot,serverTimestamp,updateDoc
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ collection,
+ addDoc,
+ deleteDoc,
+ onSnapshot,
+ serverTimestamp,
+ updateDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyCwSS04v72X7aUhrna9BA_D8u0y4EVUuw4",
@@ -248,363 +677,1319 @@ const db=getFirestore(appFirebase);
 
 let currentUser=null;
 let unsubscribe=null;
-let records={customers:[],invoices:[],quotations:[],expenses:[]};
-let profile={name:"",owner:"",phone:"",email:"",address:"",website:"",logo:"",currency:"INR"};
+
+let records={
+ customers:[],
+ invoices:[],
+ quotations:[],
+ expenses:[]
+};
+
+let profile={
+ name:"",
+ owner:"",
+ phone:"",
+ email:"",
+ address:"",
+ website:"",
+ logo:"",
+ currency:"INR"
+};
+
 let signupMode=false;
 let invoiceItemCount=0;
 
 const $=id=>document.getElementById(id);
+
 const userCollection=()=>collection(db,"users",currentUser.uid,"records");
 const profileDoc=()=>doc(db,"users",currentUser.uid);
 
-function msg(text){$("authMsg").textContent=text}
+function msg(text){
+ $("authMsg").textContent=text;
+}
+
 function money(value){
+
  let currency=profile.currency||"INR";
- try{return new Intl.NumberFormat("en-IN",{style:"currency",currency,maximumFractionDigits:2}).format(Number(value)||0)}
- catch{return "₹"+(Number(value)||0).toFixed(2)}
+
+ try{
+  return new Intl.NumberFormat("en-IN",{
+   style:"currency",
+   currency,
+   maximumFractionDigits:2
+  }).format(Number(value)||0);
+ }
+ catch{
+  return "₹"+(Number(value)||0).toFixed(2);
+ }
+
 }
+
 function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+
 }
-function today(){return new Date().toISOString().slice(0,10)}
-function newNumber(prefix){return prefix+"-"+Date.now().toString().slice(-8)}
+
+function today(){
+ return new Date().toISOString().slice(0,10);
+}
+
+function newNumber(prefix){
+ return prefix+"-"+Date.now().toString().slice(-8);
+}
+
 function totalPaid(r){
- if(Array.isArray(r.payments))return r.payments.reduce((s,p)=>s+(Number(p.amount)||0),0);
+
+ if(Array.isArray(r.payments)){
+  return r.payments.reduce((s,p)=>s+(Number(p.amount)||0),0);
+ }
+
  if(r.status==="Paid")return Number(r.total)||0;
+
  return Number(r.paidAmount)||0;
 }
+
 function invoiceTotal(r){
+
  if(r.total!==undefined)return Number(r.total)||0;
+
  if(Array.isArray(r.items)){
-  let sub=r.items.reduce((s,x)=>s+(Number(x.qty)||0)*(Number(x.rate)||0),0);
+
+  let sub=r.items.reduce((s,x)=>
+   s+(Number(x.qty)||0)*(Number(x.rate)||0),0
+  );
+
   return sub+sub*(Number(r.gstRate)||0)/100;
  }
- return (Number(r.qty)||0)*(Number(r.rate)||0)*(1+(Number(r.gst)||0)/100);
+
+ return (Number(r.qty)||0)*(Number(r.rate)||0)*
+ (1+(Number(r.gst)||0)/100);
+
 }
-function invoiceDue(r){return Math.max(0,invoiceTotal(r)-totalPaid(r))}
+
+function invoiceDue(r){
+ return Math.max(0,invoiceTotal(r)-totalPaid(r));
+}
+
 function invoiceItems(r){
+
  if(Array.isArray(r.items)&&r.items.length)return r.items;
- return [{description:r.item||r.description||"Item",qty:Number(r.qty)||1,rate:Number(r.rate)||0}];
+
+ return [{
+  description:r.item||r.description||"Item",
+  qty:Number(r.qty)||1,
+  rate:Number(r.rate)||0
+ }];
+
 }
-function pageDate(id){$(id).value=today()}
+
+function pageDate(id){
+ $(id).value=today();
+}
+
+
 window.showPage=(id,btn)=>{
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+ document.querySelectorAll(".page").forEach(p=>
+  p.classList.remove("active")
+ );
+
  $(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+ document.querySelectorAll("nav button").forEach(b=>
+  b.classList.remove("active")
+ );
+
  if(btn)btn.classList.add("active");
+
  renderAll();
+
 };
+
+
 window.toggleSignup=()=>{
+
  signupMode=!signupMode;
+
  $("signupFields").classList.toggle("hidden",!signupMode);
- $("loginBtn").textContent=signupMode?"Create Account":"Login";
+
+ $("loginBtn").textContent=signupMode?
+ "Create Account":"Login";
+
 };
+
+
 window.login=async()=>{
+
  try{
-  msg("Please wait...");
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- }catch(e){msg(e.message)}
+
+  if(signupMode){
+
+   let email=$("email").value.trim();
+   let password=$("password").value;
+   let shop=$("shopName").value.trim();
+   let owner=$("ownerName").value.trim();
+
+   if(!shop||!owner||!email||!password){
+    throw Error("सभी जरूरी जानकारी भरें।");
+   }
+
+   msg("Account बनाया जा रहा है...");
+
+   let credential=await createUserWithEmailAndPassword(
+    auth,email,password
+   );
+
+   await setDoc(doc(db,"users",credential.user.uid),{
+    shopName:shop,
+    ownerName:owner,
+    email,
+    createdAt:serverTimestamp()
+   });
+
+  }else{
+
+   msg("Please wait...");
+
+   await signInWithEmailAndPassword(
+    auth,
+    $("email").value.trim(),
+    $("password").value
+   );
+
+  }
+
+ }catch(e){
+  msg(e.message);
+ }
+
 };
+
+
 window.resetPassword=async()=>{
+
  try{
-  await sendPasswordResetEmail(auth,$("email").value.trim());
+
+  await sendPasswordResetEmail(
+   auth,
+   $("email").value.trim()
+  );
+
   msg("Password reset email भेज दिया गया है।");
- }catch(e){msg(e.message)}
+
+ }catch(e){
+  msg(e.message);
+ }
+
 };
-$("signupFields").classList.add("hidden");
-$("loginBtn").addEventListener("click",async()=>{
- if(!signupMode)return;
- try{
-  let email=$("email").value.trim(),password=$("password").value;
-  let shop=$("shopName").value.trim(),owner=$("ownerName").value.trim();
-  if(!shop||!owner||!email||!password)throw Error("सभी जरूरी जानकारी भरें।");
-  msg("Account बनाया जा रहा है...");
-  let credential=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",credential.user.uid),{
-   shopName:shop,ownerName:owner,email,createdAt:serverTimestamp()
-  });
- }catch(e){msg(e.message)}
-});
-window.logout=async()=>{if(unsubscribe)unsubscribe();await signOut(auth)};
+
+
+window.logout=async()=>{
+
+ if(unsubscribe){
+  unsubscribe();
+  unsubscribe=null;
+ }
+
+ await signOut(auth);
+
+};
+
+
 onAuthStateChanged(auth,async user=>{
- if(unsubscribe){unsubscribe();unsubscribe=null}
+
+ if(unsubscribe){
+  unsubscribe();
+  unsubscribe=null;
+ }
+
  currentUser=user;
+
  $("authBox").classList.toggle("hidden",!!user);
  $("app").classList.toggle("hidden",!user);
+
  if(!user)return;
+
  try{
+
   let snap=await getDoc(profileDoc());
+
   if(snap.exists()){
+
    let p=snap.data();
-   profile={...profile,name:p.name||p.shopName||"",owner:p.owner||p.ownerName||"",phone:p.phone||"",email:p.email||user.email||"",address:p.address||"",website:p.website||"",logo:p.logo||"",currency:p.currency||"INR"};
+
+   profile={
+    ...profile,
+    name:p.name||p.shopName||"",
+    owner:p.owner||p.ownerName||"",
+    phone:p.phone||"",
+    email:p.email||user.email||"",
+    address:p.address||"",
+    website:p.website||"",
+    logo:p.logo||"",
+    currency:p.currency||"INR"
+   };
+
   }else{
+
    profile.email=user.email||"";
+
   }
+
   fillProfile();
   listenRecords();
- }catch(e){$("syncStatus").textContent="Profile error: "+e.message}
+
+ }catch(e){
+
+  $("syncStatus").textContent="Profile error: "+e.message;
+
+ }
+
 });
+
+
 function fillProfile(){
+
  $("pName").value=profile.name;
  $("pOwner").value=profile.owner;
  $("pPhone").value=profile.phone;
  $("pEmail").value=profile.email;
  $("pAddress").value=profile.address;
  $("pWebsite").value=profile.website;
+
  $("currency").value=profile.currency||"INR";
+
  $("headerShop").textContent=profile.name||"Your Business";
- if(profile.logo){$("logoPreview").src=profile.logo;$("logoPreview").classList.remove("hidden")}
- else $("logoPreview").classList.add("hidden");
+
+ if(profile.logo){
+
+  $("logoPreview").src=profile.logo;
+  $("logoPreview").classList.remove("hidden");
+
+ }else{
+
+  $("logoPreview").classList.add("hidden");
+
+ }
+
 }
+
+
 function listenRecords(){
+
  $("syncStatus").textContent="Firebase sync चालू है...";
+
  unsubscribe=onSnapshot(userCollection(),snapshot=>{
-  records={customers:[],invoices:[],quotations:[],expenses:[]};
+
+  records={
+   customers:[],
+   invoices:[],
+   quotations:[],
+   expenses:[]
+  };
+
   snapshot.forEach(d=>{
+
    let r={id:d.id,...d.data()};
+
    if(r.type==="quotes")r.type="quotations";
+
    if(records[r.type])records[r.type].push(r);
+
   });
+
   renderAll();
+
   $("syncStatus").textContent="✓ Firebase से डेटा सिंक हो रहा है";
- },error=>$("syncStatus").textContent="Sync error: "+error.message);
+
+ },error=>{
+
+  $("syncStatus").textContent="Sync error: "+error.message;
+
+ });
+
 }
+
+
 async function saveRecord(type,data){
+
  if(!currentUser)throw Error("Login required");
- await addDoc(userCollection(),{...data,type,createdAt:serverTimestamp()});
+
+ await addDoc(userCollection(),{
+  ...data,
+  type,
+  createdAt:serverTimestamp()
+ });
+
 }
+
+
 window.saveProfile=async()=>{
+
  try{
-  profile={...profile,
-   name:$("pName").value.trim(),owner:$("pOwner").value.trim(),
-   phone:$("pPhone").value.trim(),email:$("pEmail").value.trim(),
-   address:$("pAddress").value.trim(),website:$("pWebsite").value.trim(),
+
+  profile={
+   ...profile,
+   name:$("pName").value.trim(),
+   owner:$("pOwner").value.trim(),
+   phone:$("pPhone").value.trim(),
+   email:$("pEmail").value.trim(),
+   address:$("pAddress").value.trim(),
+   website:$("pWebsite").value.trim(),
    currency:$("currency").value
   };
+
   await setDoc(profileDoc(),{
-   shopName:profile.name,ownerName:profile.owner,...profile,
+   shopName:profile.name,
+   ownerName:profile.owner,
+   ...profile,
    updatedAt:serverTimestamp()
   },{merge:true});
-  fillProfile();renderAll();alert("Business Profile सेव हो गई।");
- }catch(e){alert(e.message)}
+
+  fillProfile();
+  renderAll();
+
+  alert("Business Profile सेव हो गई।");
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 };
+
+
 $("pLogoFile").addEventListener("change",async e=>{
- let file=e.target.files[0];if(!file)return;
- if(file.size>1500000){alert("Logo 1.5 MB से छोटा रखें।");return}
- let img=new Image(),url=URL.createObjectURL(file);
+
+ let file=e.target.files[0];
+
+ if(!file)return;
+
+ if(file.size>1500000){
+
+  alert("Logo 1.5 MB से छोटा रखें।");
+  return;
+
+ }
+
+ let img=new Image();
+ let url=URL.createObjectURL(file);
+
  img.onload=async()=>{
-  let canvas=document.createElement("canvas"),max=300;
-  let scale=Math.min(1,max/Math.max(img.width,img.height));
-  canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-  canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+
+  let canvas=document.createElement("canvas");
+  let max=300;
+
+  let scale=Math.min(
+   1,
+   max/Math.max(img.width,img.height)
+  );
+
+  canvas.width=Math.round(img.width*scale);
+  canvas.height=Math.round(img.height*scale);
+
+  canvas.getContext("2d").drawImage(
+   img,0,0,canvas.width,canvas.height
+  );
+
   profile.logo=canvas.toDataURL("image/jpeg",.7);
-  $("logoPreview").src=profile.logo;$("logoPreview").classList.remove("hidden");
+
+  $("logoPreview").src=profile.logo;
+  $("logoPreview").classList.remove("hidden");
+
   URL.revokeObjectURL(url);
+
  };
+
  img.src=url;
+
 });
+
+
 window.addCustomer=async()=>{
+
  let name=$("cName").value.trim();
+
  if(!name)return alert("Customer name भरें");
+
  try{
-  await saveRecord("customers",{name,email:$("cEmail").value.trim(),phone:$("cPhone").value.trim(),address:$("cAddress").value.trim(),createdDate:today()});
-  ["cName","cEmail","cPhone","cAddress"].forEach(id=>$(id).value="");
- }catch(e){alert(e.message)}
+
+  await saveRecord("customers",{
+   name,
+   email:$("cEmail").value.trim(),
+   phone:$("cPhone").value.trim(),
+   address:$("cAddress").value.trim(),
+   createdDate:today()
+  });
+
+  ["cName","cEmail","cPhone","cAddress"].forEach(id=>{
+   $(id).value="";
+  });
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 };
+
+
 window.renderCustomers=()=>{
+
  let search=($("customerSearch").value||"").toLowerCase();
- let list=records.customers.filter(c=>(c.name||"").toLowerCase().includes(search)||(c.phone||"").includes(search));
+
+ let list=records.customers.filter(c=>
+  (c.name||"").toLowerCase().includes(search)||
+  (c.phone||"").includes(search)
+ );
+
  $("customerList").innerHTML=list.map(c=>`
- <div class="item"><b>${safe(c.name)}</b><br><span class="small">${safe(c.phone||"")} · ${safe(c.email||"")}</span>
- <div class="actions"><button class="secondary" onclick="customerHistory('${c.id}')">History</button><button class="danger" onclick="removeRecord('${c.id}')">Delete</button></div></div>`).join("")||"कोई ग्राहक नहीं मिला।";
- $("customerOptions").innerHTML=records.customers.map(c=>`<option value="${safe(c.name)}">`).join("");
+
+ <div class="item">
+
+ <b>${safe(c.name)}</b><br>
+
+ <span class="small">
+ ${safe(c.phone||"")} · ${safe(c.email||"")}
+ </span>
+
+ <div class="actions">
+
+ <button class="secondary"
+ onclick="customerHistory('${c.id}')">
+ History
+ </button>
+
+ <button class="danger"
+ onclick="removeRecord('${c.id}')">
+ Delete
+ </button>
+
+ </div>
+
+ </div>
+
+ `).join("")||"कोई ग्राहक नहीं मिला।";
+
+ $("customerOptions").innerHTML=records.customers.map(c=>
+  `<option value="${safe(c.name)}">`
+ ).join("");
+
 };
+
+
 window.customerHistory=id=>{
- let c=records.customers.find(x=>x.id===id);if(!c)return;
- let inv=records.invoices.filter(i=>(i.customer||"").toLowerCase()===(c.name||"").toLowerCase());
+
+ let c=records.customers.find(x=>x.id===id);
+
+ if(!c)return;
+
+ let inv=records.invoices.filter(i=>
+  (i.customer||"").toLowerCase()===(c.name||"").toLowerCase()
+ );
+
  let billed=inv.reduce((s,i)=>s+invoiceTotal(i),0);
  let paid=inv.reduce((s,i)=>s+totalPaid(i),0);
- alert("Customer: "+c.name+"\nInvoices: "+inv.length+"\nTotal billed: "+money(billed)+"\nPaid: "+money(paid)+"\nOutstanding: "+money(billed-paid));
+
+ alert(
+  "Customer: "+c.name+
+  "\nInvoices: "+inv.length+
+  "\nTotal billed: "+money(billed)+
+  "\nPaid: "+money(paid)+
+  "\nOutstanding: "+money(billed-paid)
+ );
+
 };
+
+
 function itemHTML(id){
- return `<div class="item" id="line${id}">
- <label>Item / Service</label><input class="lineDesc" placeholder="Description">
- <div class="row"><div><label>Qty</label><input class="lineQty" type="number" min="0" value="1" oninput="calculateInvoice()"></div>
- <div><label>Rate</label><input class="lineRate" type="number" min="0" value="0" oninput="calculateInvoice()"></div>
- <button class="danger" onclick="removeInvoiceItem(${id})">Remove</button></div></div>`;
+
+ return `
+
+ <div class="item" id="line${id}">
+
+ <label>Item / Service</label>
+
+ <input class="lineDesc" placeholder="Description">
+
+ <div class="row">
+
+ <div>
+ <label>Qty</label>
+ <input class="lineQty" type="number" min="0"
+ value="1" oninput="calculateInvoice()">
+ </div>
+
+ <div>
+ <label>Rate</label>
+ <input class="lineRate" type="number" min="0"
+ value="0" oninput="calculateInvoice()">
+ </div>
+
+ <button class="danger"
+ onclick="removeInvoiceItem(${id})">
+ Remove
+ </button>
+
+ </div>
+ </div>
+
+ `;
+
 }
+
+
 window.addInvoiceItem=()=>{
+
  let id=++invoiceItemCount;
- $("invoiceItems").insertAdjacentHTML("beforeend",itemHTML(id));
+
+ $("invoiceItems").insertAdjacentHTML(
+  "beforeend",
+  itemHTML(id)
+ );
+
  calculateInvoice();
+
 };
+
+
 window.removeInvoiceItem=id=>{
- $("line"+id)?.remove();calculateInvoice();
+
+ $("line"+id)?.remove();
+
+ calculateInvoice();
+
 };
+
+
 function getInvoiceLines(){
+
  return [...$("invoiceItems").querySelectorAll(".item")].map(el=>({
+
   description:el.querySelector(".lineDesc").value.trim(),
+
   qty:Number(el.querySelector(".lineQty").value)||0,
+
   rate:Number(el.querySelector(".lineRate").value)||0
+
  })).filter(x=>x.description);
+
 }
+
+
 window.calculateInvoice=()=>{
- let items=getInvoiceLines(),sub=items.reduce((s,x)=>s+x.qty*x.rate,0);
+
+ let items=getInvoiceLines();
+
+ let sub=items.reduce((s,x)=>s+x.qty*x.rate,0);
+
  let gst=sub*(Number($("iGst").value)||0)/100;
- $("invoiceTotal").innerHTML=`Subtotal: ${money(sub)}<br>GST: ${money(gst)}<br><b>Total: ${money(sub+gst)}</b>`;
+
+ $("invoiceTotal").innerHTML=`
+ Subtotal: ${money(sub)}<br>
+ GST: ${money(gst)}<br>
+ <b>Total: ${money(sub+gst)}</b>
+ `;
+
 };
+
+
 window.addInvoice=async()=>{
- let customer=$("iCustomer").value.trim(),items=getInvoiceLines();
- if(!customer||!items.length)return alert("Customer और कम से कम एक item भरें");
- let sub=items.reduce((s,x)=>s+x.qty*x.rate,0),gstRate=Number($("iGst").value)||0;
- let gstAmount=sub*gstRate/100,total=sub+gstAmount;
+
+ let customer=$("iCustomer").value.trim();
+ let items=getInvoiceLines();
+
+ if(!customer||!items.length){
+
+  return alert("Customer और कम से कम एक item भरें");
+
+ }
+
+ let sub=items.reduce((s,x)=>s+x.qty*x.rate,0);
+
+ let gstRate=Number($("iGst").value)||0;
+
+ let gstAmount=sub*gstRate/100;
+
+ let total=sub+gstAmount;
+
  try{
+
   await saveRecord("invoices",{
+
    number:$("iNumber").value.trim()||newNumber("INV"),
-   customer,phone:$("iPhone").value.trim(),date:$("iDate").value||today(),
-   items,gstRate,subtotal:sub,gstAmount,total,status:"Unpaid",payments:[]
+
+   customer,
+
+   phone:$("iPhone").value.trim(),
+
+   date:$("iDate").value||today(),
+
+   items,
+
+   gstRate,
+
+   subtotal:sub,
+
+   gstAmount,
+
+   total,
+
+   status:"Unpaid",
+
+   payments:[]
+
   });
-  if(!records.customers.some(c=>(c.name||"").toLowerCase()===customer.toLowerCase())){
-   await saveRecord("customers",{name:customer,phone:$("iPhone").value.trim(),email:"",address:"",createdDate:today()});
+
+  if(!records.customers.some(c=>
+   (c.name||"").toLowerCase()===customer.toLowerCase()
+  )){
+
+   await saveRecord("customers",{
+    name:customer,
+    phone:$("iPhone").value.trim(),
+    email:"",
+    address:"",
+    createdDate:today()
+   });
+
   }
-  $("iCustomer").value="";$("iPhone").value="";$("iNumber").value=newNumber("INV");
-  $("invoiceItems").innerHTML="";invoiceItemCount=0;addInvoiceItem();
+
+  $("iCustomer").value="";
+  $("iPhone").value="";
+  $("iNumber").value=newNumber("INV");
+
+  $("invoiceItems").innerHTML="";
+  invoiceItemCount=0;
+
+  addInvoiceItem();
+
   alert("Invoice सेव हो गया।");
- }catch(e){alert(e.message)}
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 };
+
+
 window.addQuotation=async()=>{
- let customer=$("qCustomer").value.trim(),item=$("qItem").value.trim();
- let qty=Number($("qQty").value)||0,rate=Number($("qRate").value)||0;
- if(!customer||!item)return alert("Customer और item भरें");
+
+ let customer=$("qCustomer").value.trim();
+ let item=$("qItem").value.trim();
+
+ let qty=Number($("qQty").value)||0;
+ let rate=Number($("qRate").value)||0;
+
+ if(!customer||!item){
+
+  return alert("Customer और item भरें");
+
+ }
+
  try{
+
   await saveRecord("quotations",{
+
    number:$("qNumber").value.trim()||newNumber("QUO"),
-   customer,item,qty,rate,total:qty*rate,date:$("qDate").value||today()
+
+   customer,
+   item,
+   qty,
+   rate,
+   total:qty*rate,
+   date:$("qDate").value||today()
+
   });
-  $("qCustomer").value="";$("qItem").value="";$("qNumber").value=newNumber("QUO");
+
+  $("qCustomer").value="";
+  $("qItem").value="";
+  $("qNumber").value=newNumber("QUO");
+
   alert("Quotation सेव हो गया।");
- }catch(e){alert(e.message)}
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 };
+
+
 window.addExpense=async()=>{
- let description=$("eDescription").value.trim(),amount=Number($("eAmount").value)||0;
- if(!description||amount<=0)return alert("Description और सही amount भरें");
+
+ let description=$("eDescription").value.trim();
+
+ let amount=Number($("eAmount").value)||0;
+
+ if(!description||amount<=0){
+
+  return alert("Description और सही amount भरें");
+
+ }
+
  try{
-  await saveRecord("expenses",{description,amount,date:$("eDate").value||today()});
-  $("eDescription").value="";$("eAmount").value="";
- }catch(e){alert(e.message)}
-};
-window.removeRecord=async id=>{
- if(!confirm("क्या आप यह रिकॉर्ड हटाना चाहते हैं?"))return;
- try{await deleteDoc(doc(db,"users",currentUser.uid,"records",id))}
- catch(e){alert(e.message)}
-};
-window.recordPayment=async id=>{
- let r=records.invoices.find(x=>x.id===id);if(!r)return;
- let amount=Number(prompt("कितना पेमेंट मिला? बाकी: "+money(invoiceDue(r))));
- if(!amount||amount<=0)return;
- if(amount>invoiceDue(r))return alert("पेमेंट बाकी राशि से अधिक नहीं हो सकता।");
- let payments=Array.isArray(r.payments)?[...r.payments]:[];
- if(!payments.length&&r.paidAmount)payments.push({amount:Number(r.paidAmount),date:today()});
- payments.push({amount,date:today(),method:"Cash"});
- try{
-  await updateDoc(doc(db,"users",currentUser.uid,"records",id),{
-   payments,paidAmount:payments.reduce((s,p)=>s+Number(p.amount||0),0),
-   status:payments.reduce((s,p)=>s+Number(p.amount||0),0)>=invoiceTotal(r)?"Paid":"Unpaid"
+
+  await saveRecord("expenses",{
+   description,
+   amount,
+   date:$("eDate").value||today()
   });
- }catch(e){alert(e.message)}
+
+  $("eDescription").value="";
+  $("eAmount").value="";
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 };
-window.printInvoice=id=>{
- let r=records.invoices.find(x=>x.id===id);if(!r)return;
- let items=invoiceItems(r),sub=items.reduce((s,x)=>s+(Number(x.qty)||0)*(Number(x.rate)||0),0);
- let total=invoiceTotal(r),paid=totalPaid(r);
- let w=window.open("","_blank");
- if(!w)return alert("Print window allow करें");
- w.document.write(`<html><head><title>Invoice ${safe(r.number)}</title><style>
- body{font-family:Arial;padding:30px;color:#222}h1{color:#ea580c}
- table{width:100%;border-collapse:collapse;margin-top:20px}
- td,th{border:1px solid #ccc;padding:10px;text-align:left}
- .right{text-align:right}.logo{max-width:100px;max-height:70px}
- </style></head><body>
- ${profile.logo?`<img class="logo" src="${profile.logo}">`:""}
- <h1>${safe(profile.name||"Business")}</h1>
- <p>${safe(profile.address)}<br>${safe(profile.phone)} ${safe(profile.email)}</p>
- <hr><h2>INVOICE</h2>
- <p>Invoice: ${safe(r.number)}<br>Date: ${safe(r.date)}<br>Customer: ${safe(r.customer)}<br>Phone: ${safe(r.phone)}</p>
- <table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr>
- ${items.map(x=>`<tr><td>${safe(x.description)}</td><td>${x.qty}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td></tr>`).join("")}
- </table><p class="right">Subtotal: ${money(r.subtotal??sub)}<br>GST: ${money(r.gstAmount??(total-sub))}<br><b>Total: ${money(total)}</b><br>Paid: ${money(paid)}<br>Due: ${money(invoiceDue(r))}</p>
- <p>Authorized Signature: __________________</p><script>window.onload=()=>window.print()<\/script>
- </body></html>`);
- w.document.close();
-};
-window.shareInvoice=id=>{
- let r=records.invoices.find(x=>x.id===id);if(!r)return;
- let textMsg=`Invoice ${r.number}\nBusiness: ${profile.name}\nCustomer: ${r.customer}\nTotal: ${money(invoiceTotal(r))}\nPaid: ${money(totalPaid(r))}\nDue: ${money(invoiceDue(r))}`;
- let phone=(r.phone||"").replace(/\D/g,"");
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(textMsg),"_blank");
-};
-window.renderAll=()=>{
- if(!currentUser)return;
- let sales=records.invoices.reduce((s,r)=>s+totalPaid(r),0);
- let expenses=records.expenses.reduce((s,r)=>s+(Number(r.amount)||0),0);
- let due=records.invoices.reduce((s,r)=>s+invoiceDue(r),0);
- $("dSales").textContent=money(sales);$("dExpenses").textContent=money(expenses);
- $("dProfit").textContent=money(sales-expenses);$("dCustomers").textContent=records.customers.length;
- $("dInvoices").textContent=records.invoices.length;$("dDue").textContent=money(due);
- $("recentInvoices").innerHTML=records.invoices.slice(-5).reverse().map(r=>`<div class="item">${safe(r.number)} · ${safe(r.customer)}<br><b>${money(invoiceTotal(r))}</b></div>`).join("")||"अभी कोई Invoice नहीं है";
- renderCustomers();
- $("invoiceList").innerHTML=records.invoices.slice().reverse().map(r=>`
- <div class="item"><b>${safe(r.number)}</b> · ${safe(r.customer)}
- <br>${safe(r.date||"")} · ${money(invoiceTotal(r))}
- <br><span class="small">Paid: ${money(totalPaid(r))} · Due: ${money(invoiceDue(r))}</span>
- <div class="actions"><button class="green" onclick="recordPayment('${r.id}')">Add Payment</button>
- <button class="secondary" onclick="printInvoice('${r.id}')">Print / PDF</button>
- <button class="secondary" onclick="shareInvoice('${r.id}')">WhatsApp</button>
- <button class="danger" onclick="removeRecord('${r.id}')">Delete</button></div></div>`).join("")||"कोई Invoice नहीं है";
- $("quotationList").innerHTML=records.quotations.slice().reverse().map(r=>`
- <div class="item"><b>${safe(r.number)}</b> · ${safe(r.customer)}<br>${safe(r.item)}<br>${money(r.total)}
- <div class="actions"><button class="danger" onclick="removeRecord('${r.id}')">Delete</button></div></div>`).join("")||"कोई Quotation नहीं है";
- $("expenseList").innerHTML=records.expenses.slice().reverse().map(r=>`
- <div class="item">${safe(r.description)} · ${safe(r.date)}<br><b>${money(r.amount)}</b>
- <div class="actions"><button class="danger" onclick="removeRecord('${r.id}')">Delete</button></div></div>`).join("")||"कोई Expense नहीं है";
- $("reportContent").innerHTML=`
- <p>कुल ग्राहक: <b>${records.customers.length}</b></p>
- <p>कुल Invoice: <b>${records.invoices.length}</b></p>
- <p>कुल बिक्री (प्राप्त): <b>${money(sales)}</b></p>
- <p>कुल Invoice राशि: <b>${money(records.invoices.reduce((s,r)=>s+invoiceTotal(r),0))}</b></p>
- <p>कुल प्राप्त पेमेंट: <b>${money(sales)}</b></p>
- <p>बाकी पेमेंट: <b>${money(due)}</b></p>
- <p>कुल खर्च: <b>${money(expenses)}</b></p>
- <p>अनुमानित लाभ: <b>${money(sales-expenses)}</b></p>`;
-};
-window.downloadBackup=()=>{
- let data={version:4,createdAt:new Date().toISOString(),profile,records};
- let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- let url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="solobiz-v4-backup.json";a.click();URL.revokeObjectURL(url);
-};
-window.restoreBackup=async()=>{
- let file=$("restoreFile").files[0];if(!file)return alert("पहले JSON backup चुनें");
- if(!confirm("Backup के रिकॉर्ड मौजूदा रिकॉर्ड के साथ जोड़े जाएंगे। पुराने रिकॉर्ड नहीं हटेंगे। जारी रखें?"))return;
+
+
+window.removeRecord=async id=>{
+
+ if(!confirm("क्या आप यह रिकॉर्ड हटाना चाहते हैं?"))return;
+
  try{
-  let data=JSON.parse(await file.text());
-  if(!data.records)throw Error("यह सही SoloBiz backup नहीं है");
-  for(let key of ["customers","invoices","quotations","expenses"]){
-   for(let r of (data.records[key]||[])){
-    let copy={...r};delete copy.id;
-    await saveRecord(key,copy);
-   }
-  }
-  if(data.profile){
-   profile={...profile,...data.profile};
-   await setDoc(profileDoc(),{shopName:profile.name,ownerName:profile.owner,...profile},{merge:true});
-  }
-  alert("Backup restore पूरा हुआ।");
- }catch(e){alert("Restore error: "+e.message)}
+
+  await deleteDoc(
+   doc(db,"users",currentUser.uid,"records",id)
+  );
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
 };
-$("iDate").value=today();$("qDate").value=today();$("eDate").value=today();
-$("iNumber").value=newNumber("INV");$("qNumber").value=newNumber("QUO");
+
+
+window.recordPayment=async id=>{
+
+ let r=records.invoices.find(x=>x.id===id);
+
+ if(!r)return;
+
+ let amount=Number(prompt(
+  "कितना पेमेंट मिला? बाकी: "+money(invoiceDue(r))
+ ));
+
+ if(!amount||amount<=0)return;
+
+ if(amount>invoiceDue(r)){
+
+  return alert("पेमेंट बाकी राशि से अधिक नहीं हो सकता।");
+
+ }
+
+ let payments=Array.isArray(r.payments)?[...r.payments]:[];
+
+ if(!payments.length&&r.paidAmount){
+
+  payments.push({
+   amount:Number(r.paidAmount),
+   date:today()
+  });
+
+ }
+
+ payments.push({
+  amount,
+  date:today(),
+  method:"Cash"
+ });
+
+ try{
+
+  await updateDoc(
+   doc(db,"users",currentUser.uid,"records",id),
+   {
+    payments,
+
+    paidAmount:payments.reduce(
+     (s,p)=>s+Number(p.amount||0),0
+    ),
+
+    status:payments.reduce(
+     (s,p)=>s+Number(p.amount||0),0
+    )>=invoiceTotal(r)?"Paid":"Unpaid"
+
+   }
+  );
+
+ }catch(e){
+
+  alert(e.message);
+
+ }
+
+};
+
+
+window.printInvoice=id=>{
+
+ let r=records.invoices.find(x=>x.id===id);
+
+ if(!r)return;
+
+ let items=invoiceItems(r);
+
+ let sub=items.reduce(
+  (s,x)=>s+(Number(x.qty)||0)*(Number(x.rate)||0),0
+ );
+
+ let total=invoiceTotal(r);
+ let paid=totalPaid(r);
+
+ let w=window.open("","_blank");
+
+ if(!w)return alert("Print window allow करें");
+
+ w.document.write(`
+
+ <html>
+ <head>
+
+ <title>Invoice ${safe(r.number)}</title>
+
+ <style>
+
+ body{
+  font-family:Arial;
+  padding:30px;
+  color:#222
+ }
+
+ h1{color:#ea580c}
+
+ table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px
+ }
+
+ td,th{
+  border:1px solid #ccc;
+  padding:10px;
+  text-align:left
+ }
+
+ .right{text-align:right}
+
+ .logo{
+  max-width:100px;
+  max-height:70px
+ }
+
+ </style>
+
+ </head>
+
+ <body>
+
+ ${profile.logo?`<img class="logo" src="${profile.logo}">`:""}
+
+ <h1>${safe(profile.name||"Business")}</h1>
+
+ <p>
+ ${safe(profile.address)}<br>
+ ${safe(profile.phone)} ${safe(profile.email)}
+ </p>
+
+ <hr>
+
+ <h2>INVOICE</h2>
+
+ <p>
+ Invoice: ${safe(r.number)}<br>
+ Date: ${safe(r.date)}<br>
+ Customer: ${safe(r.customer)}<br>
+ Phone: ${safe(r.phone)}
+ </p>
+
+ <table>
+
+ <tr>
+ <th>Item</th>
+ <th>Qty</th>
+ <th>Rate</th>
+ <th>Total</th>
+ </tr>
+
+ ${items.map(x=>`
+
+ <tr>
+ <td>${safe(x.description)}</td>
+ <td>${x.qty}</td>
+ <td>${money(x.rate)}</td>
+ <td>${money(x.qty*x.rate)}</td>
+ </tr>
+
+ `).join("")}
+
+ </table>
+
+ <p class="right">
+
+ Subtotal: ${money(r.subtotal??sub)}<br>
+
+ GST: ${money(r.gstAmount??(total-sub))}<br>
+
+ <b>Total: ${money(total)}</b><br>
+
+ Paid: ${money(paid)}<br>
+
+ Due: ${money(invoiceDue(r))}
+
+ </p>
+
+ <p>Authorized Signature: __________________</p>
+
+ <script>
+ window.onload=()=>window.print()
+ <\/script>
+
+ </body>
+ </html>
+
+ `);
+
+ w.document.close();
+
+};
+
+
+window.shareInvoice=id=>{
+
+ let r=records.invoices.find(x=>x.id===id);
+
+ if(!r)return;
+
+ let textMsg=`
+Invoice ${r.number}
+Business: ${profile.name}
+Customer: ${r.customer}
+Total: ${money(invoiceTotal(r))}
+Paid: ${money(totalPaid(r))}
+Due: ${money(invoiceDue(r))}
+`;
+
+ let phone=(r.phone||"").replace(/\D/g,"");
+
+ window.open(
+  "https://wa.me/"+phone+"?text="+encodeURIComponent(textMsg),
+  "_blank"
+ );
+
+};
+
+
+window.renderAll=()=>{
+
+ if(!currentUser)return;
+
+ let sales=records.invoices.reduce(
+  (s,r)=>s+totalPaid(r),0
+ );
+
+ let expenses=records.expenses.reduce(
+  (s,r)=>s+(Number(r.amount)||0),0
+ );
+
+ let due=records.invoices.reduce(
+  (s,r)=>s+invoiceDue(r),0
+ );
+
+ $("dSales").textContent=money(sales);
+ $("dExpenses").textContent=money(expenses);
+ $("dProfit").textContent=money(sales-expenses);
+ $("dCustomers").textContent=records.customers.length;
+ $("dInvoices").textContent=records.invoices.length;
+ $("dDue").textContent=money(due);
+
+
+ $("recentInvoices").innerHTML=
+
+ records.invoices.slice(-5).reverse().map(r=>`
+
+ <div class="item">
+
+ ${safe(r.number)} · ${safe(r.customer)}<br>
+
+ <b>${money(invoiceTotal(r))}</b>
+
+ </div>
+
+ `).join("")||"अभी कोई Invoice नहीं है";
+
+
+ renderCustomers();
+
+
+ $("invoiceList").innerHTML=
+
+ records.invoices.slice().reverse().map(r=>`
+
+ <div class="item">
+
+ <b>${safe(r.number)}</b> · ${safe(r.customer)}
+
+ <br>
+
+ ${safe(r.date||"")} · ${money(invoiceTotal(r))}
+
+ <br>
+
+ <span class="small">
+ Paid: ${money(totalPaid(r))} · Due: ${money(invoiceDue(r))}
+ </span>
+
+ <div class="actions">
+
+ <button class="green"
+ onclick="recordPayment('${r.id}')">
+ Add Payment
+ </button>
+
+ <button class="secondary"
+ onclick="printInvoice('${r.id}')">
+ Print / PDF
+ </button>
+
+ <button class="secondary"
+ onclick="shareInvoice('${r.id}')">
+ WhatsApp
+ </button>
+
+ <button class="danger"
+ onclick="removeRecord('${r.id}')">
+ Delete
+ </button>
+
+ </div>
+
+ </div>
+
+ `).join("")||"कोई Invoice नहीं है";
+
+
+ $("quotationList").innerHTML=
+
+ records.quotations.slice().reverse().map(r=>`
+
+ <div class="item">
+
+ <b>${safe(r.number)}</b> · ${safe(r.customer)}
+
+ <br>
+
+ ${safe(r.item)}
+
+ <br>
+
+ ${money(r.total)}
+
+ <div class="actions">
+
+ <button class="danger"
+ onclick="removeRecord('${r.id}')">
+ Delete
+ </button>
+
+ </div>
+
+ </div>
+
+ `).join("")||"कोई Quotation नहीं है";
+
+
+ $("expenseList").innerHTML=
+
+ records.expenses.slice().reverse().map(r=>`
+
+ <div class="item">
+
+ ${safe(r.description)} · ${safe(r.date)}
+
+ <br>
+
+ <b>${money(r.amount)}</b>
+
+ <div class="actions">
+
+ <button class="danger"
+ onclick="removeRecord('${r.id}')">
+ Delete
+ </button>
+
+ </div>
+
+ </div>
+
+ `).join("")||"कोई Expense नहीं है";
+
+
+ $("reportContent").innerHTML=`
+
+ <p>
+ कुल ग्राहक:
+ <b>${records.customers.length}</b>
+ </p>
+
+ <p>
+ कुल Invoice:
+ <b>${records.invoices.length}</b>
+ </p>
+
+ <p>
+ कुल बिक्री (प्राप्त):
+ <b>${money(sales)}</b>
+ </p>
+
+ <p>
+ कुल Invoice राशि:
+ <b>${money(records.invoices.reduce((s,r)=>s+invoiceTotal(r),0))}</b>
+ </p>
+
+ <p>
+ कुल प्राप्त पेमेंट:
+ <b>${money(sales)}</b>
+ </p>
+
+ <p>
+ बाकी पेमेंट:
+ <b>${money(due)}</b>
+ </p>
+
+ <p>
+ कुल खर्च:
+ <b>${money(expenses)}</b>
+ </p>
+
+ <p>
+ अनुमानित लाभ:
+ <b>${money(sales-expenses)}</b>
+ </p>
+
+ `;
+
+};
+
+
+window.downloadBackup=()=>{
+
+ let data={
+  version:4,
+  createdAt:new Date().toISOString(),
+  profile,
+  records
+ };
+
+ let blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+
+ let url=URL.createObjectURL(blob);
+
+ let a=document.createElement("a");
+
+ a.href=url;
+ a.download="solobiz-v4-backup.json";
+ a.click();
+
+ URL.revokeObjectURL(url);
+
+};
+
+
+window.restoreBackup=async()=>{
+
+ let file=$("restoreFile").files[0];
+
+ if(!file)return alert("पहले JSON backup चुनें");
+
+ if(!confirm(
+  "Backup के रिकॉर्ड मौजूदा रिकॉर्ड के साथ जोड़े जाएंगे। पुराने रिकॉर्ड नहीं हटेंगे। जारी रखें?"
+ ))return;
+
+ try{
+
+  let data=JSON.parse(await file.text());
+
+  if(!data.records)throw Error("यह सही SoloBiz backup नहीं है");
+
+  for(let key of [
+   "customers",
+   "invoices",
+   "quotations",
+   "expenses"
+  ]){
+
+   for(let r of (data.records[key]||[])){
+
+    let copy={...r};
+
+    delete copy.id;
+
+    await saveRecord(key,copy);
+
+   }
+
+  }
+
+  if(data.profile){
+
+   profile={...profile,...data.profile};
+
+   await setDoc(
+    profileDoc(),
+    {
+     shopName:profile.name,
+     ownerName:profile.owner,
+     ...profile
+    },
+    {merge:true}
+   );
+
+  }
+
+  alert("Backup restore पूरा हुआ।");
+
+ }catch(e){
+
+  alert("Restore error: "+e.message);
+
+ }
+
+};
+
+
+$("iDate").value=today();
+$("qDate").value=today();
+$("eDate").value=today();
+
+$("iNumber").value=newNumber("INV");
+$("qNumber").value=newNumber("QUO");
+
 addInvoiceItem();
+
 </script>
+
 </body>
 </html>
