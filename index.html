@@ -271,7 +271,7 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 <h3 data-i18n="backupRestore">Backup & Restore</h3>
 <button onclick="downloadBackup()" data-i18n="downloadBackup">Download Backup</button>
 <hr>
-<label data-i18n="restoreJson">Restore JSON Backup</label>
+<label data-i18n="restoreJson">Choose Backup File</label>
 <input type="file" id="restoreFile" accept=".json,application/json">
 <button class="secondary" onclick="restoreBackup()" data-i18n="restoreBackup">Restore Backup</button>
 <p class="small" data-i18n="restoreNote">Restored records are added. Existing records are not deleted.</p>
@@ -333,9 +333,9 @@ const en=[
 "GST Rate","Save Invoice","Invoice Records","Create Quotation","Quotation Number",
 "Item / Service","Quantity","Rate","Save Quotation","Quotation Records","Add Expense",
 "Description","Amount","Save Expense","Expense Records","Business Reports","Backup & Restore",
-"Download Backup","Restore JSON Backup","Restore Backup","Restored records are added. Existing records are not deleted.",
+"Download Data Backup","Choose Backup File","Bring Back Backup","Backup data will be added. Existing data will remain safe.",
 "Subtotal","GST","Total","Paid","Due","No customers found.","No invoices yet.","No quotations.","No expenses.","Delete","History",
-"Add Payment","Print / PDF","WhatsApp","Remove","Search customer...","Enter customer name.","Enter customer and item.","Invoice saved.","Quotation saved.","Enter description and a valid amount.","Expense saved.","Enter payment amount. Due: ","Payment cannot exceed the due amount.","Delete this record?","Select a JSON backup first.","Records will be added to existing records. Old records will not be deleted. Continue?","Backup restored successfully.","Restore error: ","Business Profile saved.","Please fill all required fields.","Creating account...","Please wait...","Password reset email sent.","No customer found.","Description","Qty","Remove","Total billed","Outstanding","INV","Business","Authorized Signature"
+"Add Payment","Print / PDF","WhatsApp","Remove","Search customer...","Enter customer name.","Enter customer and item.","Invoice saved.","Quotation saved.","Enter description and a valid amount.","Expense saved.","Enter payment amount. Due: ","Payment cannot exceed the due amount.","Delete this record?","Please choose a backup file first.","Backup data will be added to your existing records. Your old data will remain safe. Continue?","Backup restored successfully.","Restore error: ","Business Profile saved.","Please fill all required fields.","Creating account...","Please wait...","Password reset email sent.","No customer found.","Description","Qty","Remove","Total billed","Outstanding","INV","Business","Authorized Signature"
 ];
 const hi=[
 "अपना बिजनेस अकाउंट खोलें","दुकान / बिजनेस का नाम","मालिक का नाम","नया अकाउंट","पासवर्ड भूल गए?","लॉगआउट",
@@ -347,9 +347,9 @@ const hi=[
 "GST दर","इनवॉइस सेव करें","इनवॉइस रिकॉर्ड","कोटेशन बनाएं","कोटेशन नंबर",
 "आइटम / सेवा","मात्रा","रेट","कोटेशन सेव करें","कोटेशन रिकॉर्ड","खर्च जोड़ें",
 "विवरण","राशि","खर्च सेव करें","खर्च रिकॉर्ड","बिजनेस रिपोर्ट","बैकअप और रीस्टोर",
-"बैकअप डाउनलोड करें","JSON बैकअप रीस्टोर करें","बैकअप रीस्टोर करें","रीस्टोर किए गए रिकॉर्ड जुड़ेंगे। पुराने रिकॉर्ड डिलीट नहीं होंगे।",
+"डेटा बैकअप डाउनलोड करें","बैकअप फ़ाइल चुनें","बैकअप वापस लाएँ","बैकअप का डेटा आपके मौजूदा रिकॉर्ड में जुड़ जाएगा। आपका पुराना डेटा सुरक्षित रहेगा।",
 "कुल राशि","GST","कुल","जमा","बाकी","कोई ग्राहक नहीं मिला।","अभी कोई इनवॉइस नहीं है।","कोई कोटेशन नहीं है।","कोई खर्च नहीं है।","डिलीट","इतिहास",
-"पेमेंट जोड़ें","प्रिंट / PDF","व्हाट्सऐप","हटाएं","ग्राहक खोजें...","ग्राहक का नाम भरें।","ग्राहक और आइटम भरें।","इनवॉइस सेव हो गया।","कोटेशन सेव हो गया।","विवरण और सही राशि भरें।","खर्च सेव हो गया।","पेमेंट राशि डालें। बाकी: ","पेमेंट बाकी राशि से अधिक नहीं हो सकता।","क्या यह रिकॉर्ड हटाना चाहते हैं?","पहले JSON बैकअप चुनें।","रिकॉर्ड मौजूदा रिकॉर्ड में जुड़ेंगे। पुराने रिकॉर्ड नहीं हटेंगे। जारी रखें?","बैकअप रीस्टोर हो गया।","रीस्टोर त्रुटि: ","बिजनेस प्रोफाइल सेव हो गई।","सभी जरूरी जानकारी भरें।","अकाउंट बनाया जा रहा है...","कृपया इंतजार करें...","पासवर्ड रीसेट ईमेल भेज दिया गया।","कोई ग्राहक नहीं मिला।","विवरण","मात्रा","हटाएं","कुल बिल","बाकी राशि","INV","बिजनेस","अधिकृत हस्ताक्षर"
+"पेमेंट जोड़ें","प्रिंट / PDF","व्हाट्सऐप","हटाएं","ग्राहक खोजें...","ग्राहक का नाम भरें।","ग्राहक और आइटम भरें।","इनवॉइस सेव हो गया।","कोटेशन सेव हो गया।","विवरण और सही राशि भरें।","खर्च सेव हो गया।","पेमेंट राशि डालें। बाकी: ","पेमेंट बाकी राशि से अधिक नहीं हो सकता।","क्या यह रिकॉर्ड हटाना चाहते हैं?","पहले बैकअप फ़ाइल चुनें।","बैकअप का डेटा मौजूदा रिकॉर्ड में जुड़ जाएगा। आपका पुराना डेटा सुरक्षित रहेगा। जारी रखें?","बैकअप रीस्टोर हो गया।","रीस्टोर त्रुटि: ","बिजनेस प्रोफाइल सेव हो गई।","सभी जरूरी जानकारी भरें।","अकाउंट बनाया जा रहा है...","कृपया इंतजार करें...","पासवर्ड रीसेट ईमेल भेज दिया गया।","कोई ग्राहक नहीं मिला।","विवरण","मात्रा","हटाएं","कुल बिल","बाकी राशि","INV","बिजनेस","अधिकृत हस्ताक्षर"
 ];
 const ar=[
 "افتح حساب عملك","اسم النشاط التجاري","اسم المالك","إنشاء حساب","هل نسيت كلمة المرور؟","تسجيل الخروج",
@@ -419,7 +419,7 @@ const ja=[
 "説明","金額","経費を保存","経費記録","ビジネスレポート","バックアップと復元",
 "バックアップをダウンロード","JSONバックアップを復元","バックアップを復元","既存の記録は削除されず、新しい記録が追加されます。",
 "小計","GST","合計","支払済み","未払い","顧客が見つかりません。","請求書はまだありません。","見積書はありません。","経費はありません。","削除","履歴",
-"支払いを追加","印刷 / PDF","WhatsApp","削除","顧客を検索...","顧客名を入力してください。","顧客と項目を入力してください。","請求書を保存しました。","見積書を保存しました。","説明と正しい金額を入力してください。","経費を保存しました。","支払い額を入力。残額: ","残額を超える支払いはできません。","この記録を削除しますか？","JSONバックアップを選択してください。","既存の記録に追加します。続行しますか？","復元が完了しました。","復元エラー: ","プロフィールを保存しました。","必須項目を入力してください。","アカウントを作成中...","お待ちください...","パスワード再設定メールを送信しました。","顧客が見つかりません。","説明","数量","削除","請求総額","未払い額","INV","ビジネス","承認署名"
+"支払いを追加","印刷 / PDF","WhatsApp","削除","顧客を検索...","顧客名を入力してください。","顧客と項目を入力してください。","請求書を保存しました。","見積書を保存しました。","説明と正しい金額を入力してください。","経費を保存しました。","支払い額を入力。残額: ","残額を超える支払いはできません。","この記録を削除しますか？","バックアップファイルを選択してください。","既存の記録に追加します。続行しますか？","復元が完了しました。","復元エラー: ","プロフィールを保存しました。","必須項目を入力してください。","アカウントを作成中...","お待ちください...","パスワード再設定メールを送信しました。","顧客が見つかりません。","説明","数量","削除","請求総額","未払い額","INV","ビジネス","承認署名"
 ];
 const si=[
 "ඔබේ ව්‍යාපාර ගිණුම විවෘත කරන්න","ව්‍යාපාරයේ නම","හිමිකරුගේ නම","නව ගිණුම","මුරපදය අමතකද?","ඉවත් වන්න",
