@@ -772,8 +772,18 @@ window.renderProducts=()=>{let query=($("productSearch")?.value||"").toLowerCase
 $("lowStockList").innerHTML=low.map(p=>`<div class="stock-low"><b>${safe(p.name)}</b> · Stock: ${Number(p.stock)||0} (alert at ${Number(p.minStock)||0})</div>`).join("")||"No low-stock products.";
 $("productList").innerHTML=list.map(p=>`<div class="item"><b>${safe(p.name)}</b>${p.sku?` · SKU: ${safe(p.sku)}`:""}<br><span class="small">${safe(p.category||"Uncategorized")} · Purchase ${money(p.purchasePrice||0)} · Sell ${money(p.sellingPrice||0)}</span><br><b>Stock: ${Number(p.stock)||0}</b> ${((Number(p.stock)||0)<=Number(p.minStock||0))?`<span style="color:#b45309">LOW STOCK</span>`:""}<div class="actions"><button class="green" onclick="addStock('${p.id}')">+ Stock</button><button class="secondary" onclick="editProduct('${p.id}')">Edit</button><button class="danger" onclick="removeRecord('${p.id}')">Delete</button></div></div>`).join("")||"No products added yet.";
 };
+window.refreshInvoiceProductOptions=()=>{
+// Refresh product selectors after Firebase finishes loading products.
+// Preserve manual lines and any previously selected product.
+document.querySelectorAll(".invoice-line .lineProduct").forEach(select=>{
+let selected=select.value;
+select.innerHTML='<option value="">Manual item / service</option>'+records.products.map(p=>`<option value="${p.id}">${safe(p.name)} · Stock ${Number(p.stock)||0}</option>`).join("");
+if(selected&&records.products.some(p=>p.id===selected))select.value=selected;
+});
+};
 window.renderAll=()=>{
 if(!currentUser)return;
+refreshInvoiceProductOptions();
 let sales=records.invoices.reduce((s,r)=>s+totalPaid(r),0),expenses=records.expenses.reduce((s,r)=>s+(Number(r.amount)||0),0),due=records.invoices.reduce((s,r)=>s+invoiceDue(r),0);
 $("dSales").textContent=money(sales);$("dExpenses").textContent=money(expenses);$("dProfit").textContent=money(sales-expenses);$("dCustomers").textContent=records.customers.length;$("dInvoices").textContent=records.invoices.length;$("dDue").textContent=money(due);
 let stockUnits=records.products.reduce((sum,p)=>sum+(Number(p.stock)||0),0),lowCount=records.products.filter(p=>(Number(p.stock)||0)<=Number(p.minStock||0)).length,inventoryValue=records.products.reduce((sum,p)=>sum+(Number(p.stock)||0)*(Number(p.purchasePrice)||0),0);$("dProducts").textContent=records.products.length;$("dStockUnits").textContent=stockUnits;$("dLowStock").textContent=lowCount;$("dInventoryValue").textContent=money(inventoryValue);renderProducts();
