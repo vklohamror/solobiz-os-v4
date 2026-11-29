@@ -47,6 +47,10 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 .tablewrap{overflow-x:auto}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .logo{max-width:90px;max-height:70px;object-fit:contain}
+.stock-low{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:9px;margin:8px 0;color:#9a3412}
+.product-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.product-fields input{margin-top:3px}
+@media(max-width:480px){.product-fields{grid-template-columns:1fr}}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 [dir="rtl"]{text-align:right}
 [dir="rtl"] nav{direction:rtl}
@@ -119,6 +123,7 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 <button class="active" onclick="showPage('dashboard',this)" data-i18n="dashboard">Dashboard</button>
 <button onclick="showPage('profile',this)" data-i18n="profile">Profile</button>
 <button onclick="showPage('customers',this)" data-i18n="customers">Customers</button>
+<button onclick="showPage('products',this)">📦 Products / Stock</button>
 <button onclick="showPage('invoice',this)" data-i18n="invoice">Invoice</button>
 <button onclick="showPage('quotation',this)" data-i18n="quotation">Quotation</button>
 <button onclick="showPage('expenses',this)" data-i18n="expenses">Expenses</button>
@@ -136,6 +141,10 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 <div class="stat"><span data-i18n="totalCustomers">Total Customers</span><b id="dCustomers">0</b></div>
 <div class="stat"><span data-i18n="totalInvoices">Total Invoices</span><b id="dInvoices">0</b></div>
 <div class="stat"><span data-i18n="duePayment">Due Payment</span><b id="dDue">₹0</b></div>
+<div class="stat"><span>Products</span><b id="dProducts">0</b></div>
+<div class="stat"><span>Stock Units</span><b id="dStockUnits">0</b></div>
+<div class="stat"><span>Low Stock</span><b id="dLowStock">0</b></div>
+<div class="stat"><span>Inventory Value</span><b id="dInventoryValue">₹0</b></div>
 </div>
 </div>
 <div class="card">
@@ -169,6 +178,24 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 </div>
 </section>
 
+<section id="products" class="page">
+<div class="card">
+<h3>📦 Product & Inventory Management</h3>
+<input id="prodEditId" type="hidden">
+<div class="product-fields">
+<div><label>Product Name *</label><input id="prodName" placeholder="Product name"></div>
+<div><label>SKU / Code</label><input id="prodSku" placeholder="SKU or code"></div>
+<div><label>Category</label><input id="prodCategory" placeholder="Category"></div>
+<div><label>Purchase Price</label><input id="prodPurchase" type="number" min="0" step="0.01" placeholder="0"></div>
+<div><label>Selling Price *</label><input id="prodSelling" type="number" min="0" step="0.01" placeholder="0"></div>
+<div><label>Current Stock *</label><input id="prodStock" type="number" min="0" step="1" placeholder="0"></div>
+<div><label>Low Stock Alert At</label><input id="prodMin" type="number" min="0" step="1" value="5"></div>
+</div>
+<button onclick="saveProduct()" id="prodSaveBtn">Save Product</button><button class="secondary hidden" id="prodCancelBtn" onclick="cancelProductEdit()">Cancel Edit</button>
+</div>
+<div class="card"><h3>Low Stock Alerts</h3><div id="lowStockList"></div></div>
+<div class="card"><h3>Product List</h3><input id="productSearch" placeholder="Search product / SKU / category" oninput="renderProducts()"><div id="productList"></div></div>
+</section>
 <section id="customers" class="page">
 <div class="card">
 <h3 data-i18n="addCustomer">Add Customer</h3>
@@ -271,7 +298,7 @@ const appFirebase=initializeApp(firebaseConfig);
 const auth=getAuth(appFirebase);
 const db=getFirestore(appFirebase);
 let currentUser=null,unsubscribe=null;
-let records={customers:[],invoices:[],quotations:[],expenses:[]};
+let records={customers:[],invoices:[],quotations:[],expenses:[],products:[]};
 let profile={name:"",owner:"",phone:"",email:"",address:"",website:"",logo:"",currency:"INR",language:"en"};
 let signupMode=false,invoiceItemCount=0;
 const $=id=>document.getElementById(id);
@@ -564,7 +591,7 @@ else{$("logoPreview").classList.add("hidden")}
 }
 function listenRecords(){
 unsubscribe=onSnapshot(userCollection(),snapshot=>{
-records={customers:[],invoices:[],quotations:[],expenses:[]};
+records={customers:[],invoices:[],quotations:[],expenses:[],products:[]};
 snapshot.forEach(d=>{
 let r={id:d.id,...d.data()};
 if(r.type==="quotes")r.type="quotations";
@@ -575,7 +602,7 @@ renderAll()
 }
 async function saveRecord(type,data){
 if(!currentUser)throw Error("Login required");
-await addDoc(userCollection(),{...data,type,createdAt:serverTimestamp()})
+return (await addDoc(userCollection(),{...data,type,createdAt:serverTimestamp()})).id
 }
 window.saveProfile=async()=>{
 try{
@@ -620,20 +647,24 @@ let billed=inv.reduce((s,i)=>s+invoiceTotal(i),0),paid=inv.reduce((s,i)=>s+total
 alert("Customer: "+c.name+"\n"+t("totalInvoices")+": "+inv.length+"\n"+t("totalBilled")+": "+money(billed)+"\n"+t("paid")+": "+money(paid)+"\n"+t("outstanding")+": "+money(billed-paid))
 };
 function itemHTML(id){
-return `<div class="item" id="line${id}">
-<label>${t("itemDescription")}</label><input class="lineDesc" placeholder="${t("itemDescription")}">
-<div class="row">
-<div><label>${t("qty")}</label><input class="lineQty" type="number" min="0" value="1" oninput="calculateInvoice()"></div>
-<div><label>${t("rate")}</label><input class="lineRate" type="number" min="0" value="0" oninput="calculateInvoice()"></div>
-<button class="danger" onclick="removeInvoiceItem(${id})">${t("removeItem")}</button>
-</div></div>`
+return `<div class="item invoice-line" id="line${id}">
+<label>Choose Product (optional)</label><select class="lineProduct" onchange="selectInvoiceProduct(${id},this)"><option value="">Manual item / service</option>${records.products.map(p=>`<option value="${p.id}">${safe(p.name)} · Stock ${Number(p.stock)||0}</option>`).join("")}</select>
+<label>${t("itemDescription")}</label><input class="lineDesc" placeholder="${t("itemDescription")}" oninput="calculateInvoice()">
+<div class="row"><div><label>${t("qty")}</label><input class="lineQty" type="number" min="1" step="1" value="1" oninput="calculateInvoice()"></div><div><label>${t("rate")}</label><input class="lineRate" type="number" min="0" step="0.01" value="0" oninput="calculateInvoice()"></div><button class="danger" onclick="removeInvoiceItem(${id})">${t("removeItem")}</button></div></div>`
 }
+window.selectInvoiceProduct=(id,select)=>{
+let line=$("line"+id),product=records.products.find(p=>p.id===select.value);
+if(!line)return;
+line.dataset.productId=product?product.id:"";
+if(product){line.querySelector(".lineDesc").value=product.name;line.querySelector(".lineRate").value=Number(product.sellingPrice)||0;}
+calculateInvoice();
+};
 window.addInvoiceItem=()=>{
 let id=++invoiceItemCount;$("invoiceItems").insertAdjacentHTML("beforeend",itemHTML(id));calculateInvoice()
 };
 window.removeInvoiceItem=id=>{$("line"+id)?.remove();calculateInvoice()};
 function getInvoiceLines(){
-return [...$("invoiceItems").querySelectorAll(".item")].map(el=>({description:el.querySelector(".lineDesc").value.trim(),qty:Number(el.querySelector(".lineQty").value)||0,rate:Number(el.querySelector(".lineRate").value)||0})).filter(x=>x.description)
+return [...$("invoiceItems").querySelectorAll(".item")].map(el=>({description:el.querySelector(".lineDesc").value.trim(),qty:Number(el.querySelector(".lineQty").value)||0,rate:Number(el.querySelector(".lineRate").value)||0,productId:el.dataset.productId||null})).filter(x=>x.description)
 }
 window.calculateInvoice=()=>{
 let items=getInvoiceLines(),sub=items.reduce((s,x)=>s+x.qty*x.rate,0),gst=sub*(Number($("iGst").value)||0)/100;
@@ -644,7 +675,11 @@ let customer=$("iCustomer").value.trim(),items=getInvoiceLines();
 if(!customer||!items.length)return alert(t("customerItemRequired"));
 let sub=items.reduce((s,x)=>s+x.qty*x.rate,0),gstRate=Number($("iGst").value)||0,gstAmount=sub*gstRate/100,total=sub+gstAmount;
 try{
-await saveRecord("invoices",{number:$("iNumber").value.trim()||newNumber("INV"),customer,phone:$("iPhone").value.trim(),date:$("iDate").value||today(),items,gstRate,subtotal:sub,gstAmount,total,status:"Unpaid",payments:[]});
+let adjustments=[];for(let line of items.filter(x=>x.productId)){let existing=adjustments.find(a=>a.productId===line.productId);if(existing)existing.qty+=line.qty;else adjustments.push({productId:line.productId,qty:line.qty,description:line.description});}
+for(let adj of adjustments){let prod=records.products.find(p=>p.id===adj.productId);if(!prod)throw Error("Selected product was removed. Refresh and retry.");if(adj.qty>Number(prod.stock||0))throw Error(`Insufficient stock for ${prod.name}. Available: ${prod.stock}`);}
+let invoiceId;
+invoiceId=await saveRecord("invoices",{number:$("iNumber").value.trim()||newNumber("INV"),customer,phone:$("iPhone").value.trim(),date:$("iDate").value||today(),items,gstRate,subtotal:sub,gstAmount,total,status:"Unpaid",payments:[],stockAdjustments:adjustments});
+for(let adj of adjustments){let prod=records.products.find(p=>p.id===adj.productId);if(prod)await updateDoc(doc(db,"users",currentUser.uid,"records",prod.id),{stock:Math.max(0,Number(prod.stock||0)-adj.qty),updatedAt:serverTimestamp()});}
 if(!records.customers.some(c=>(c.name||"").toLowerCase()===customer.toLowerCase()))await saveRecord("customers",{name:customer,phone:$("iPhone").value.trim(),email:"",address:"",createdDate:today()});
 $("iCustomer").value="";$("iPhone").value="";$("iNumber").value=newNumber("INV");$("invoiceItems").innerHTML="";invoiceItemCount=0;addInvoiceItem();alert(t("invoiceSaved"))
 }catch(e){alert(e.message)}
@@ -665,8 +700,15 @@ catch(e){alert(e.message)}
 };
 window.removeRecord=async id=>{
 if(!confirm(t("deleteConfirm")))return;
-try{await deleteDoc(doc(db,"users",currentUser.uid,"records",id))}
-catch(e){alert(e.message)}
+try{
+let inv=records.invoices.find(x=>x.id===id);
+if(inv&&Array.isArray(inv.stockAdjustments)){
+for(let adj of inv.stockAdjustments){let prod=records.products.find(p=>p.id===adj.productId);if(prod)await updateDoc(doc(db,"users",currentUser.uid,"records",prod.id),{stock:(Number(prod.stock)||0)+(Number(adj.qty)||0),updatedAt:serverTimestamp()});}
+}
+let prod=records.products.find(x=>x.id===id);
+if(prod&&records.invoices.some(inv=>invoiceItems(inv).some(it=>it.productId===id)))return alert("This product is used in invoices. It cannot be deleted. Edit it or keep it in inventory.");
+await deleteDoc(doc(db,"users",currentUser.uid,"records",id));
+}catch(e){alert(e.message)}
 };
 window.recordPayment=async id=>{
 let r=records.invoices.find(x=>x.id===id);if(!r)return;
@@ -716,10 +758,25 @@ Due: ${money(invoiceDue(r))}`;
 let phone=(r.phone||"").replace(/\D/g,"");
 window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(textMsg),"_blank")
 };
+window.cancelProductEdit=()=>{["prodEditId","prodName","prodSku","prodCategory","prodPurchase","prodSelling","prodStock","prodMin"].forEach(id=>$(id).value="");$("prodMin").value=5;$("prodSaveBtn").textContent="Save Product";$("prodCancelBtn").classList.add("hidden");};
+window.saveProduct=async()=>{
+let name=$("prodName").value.trim(),selling=Number($("prodSelling").value),stock=Number($("prodStock").value),purchase=Number($("prodPurchase").value)||0,min=Number($("prodMin").value)||0,editId=$("prodEditId").value;
+if(!name||!$("prodSelling").value||$("prodStock").value===""||selling<0||stock<0||purchase<0)return alert("Enter product name, valid selling price and stock quantity.");
+let sku=$("prodSku").value.trim();if(sku&&records.products.some(p=>(p.sku||"").toLowerCase()===sku.toLowerCase()&&p.id!==editId))return alert("SKU / code already exists.");
+let data={name,sku,category:$("prodCategory").value.trim(),purchasePrice:purchase,sellingPrice:selling,stock,minStock:min,updatedAt:serverTimestamp()};
+try{if(editId)await updateDoc(doc(db,"users",currentUser.uid,"records",editId),data);else await saveRecord("products",{...data,createdDate:today()});cancelProductEdit();}catch(e){alert(e.message)}
+};
+window.editProduct=id=>{let p=records.products.find(x=>x.id===id);if(!p)return;$("prodEditId").value=p.id;$("prodName").value=p.name||"";$("prodSku").value=p.sku||"";$("prodCategory").value=p.category||"";$("prodPurchase").value=p.purchasePrice||0;$("prodSelling").value=p.sellingPrice||0;$("prodStock").value=p.stock||0;$("prodMin").value=p.minStock??5;$("prodSaveBtn").textContent="Update Product";$("prodCancelBtn").classList.remove("hidden");};
+window.addStock=async id=>{let p=records.products.find(x=>x.id===id);if(!p)return;let n=Number(prompt("Quantity to add to stock:","1"));if(!Number.isInteger(n)||n<=0)return;try{await updateDoc(doc(db,"users",currentUser.uid,"records",id),{stock:(Number(p.stock)||0)+n,updatedAt:serverTimestamp()});}catch(e){alert(e.message)}};
+window.renderProducts=()=>{let query=($("productSearch")?.value||"").toLowerCase();let list=records.products.filter(p=>[p.name,p.sku,p.category].some(v=>(v||"").toLowerCase().includes(query)));let low=records.products.filter(p=>(Number(p.stock)||0)<=Number(p.minStock||0));
+$("lowStockList").innerHTML=low.map(p=>`<div class="stock-low"><b>${safe(p.name)}</b> · Stock: ${Number(p.stock)||0} (alert at ${Number(p.minStock)||0})</div>`).join("")||"No low-stock products.";
+$("productList").innerHTML=list.map(p=>`<div class="item"><b>${safe(p.name)}</b>${p.sku?` · SKU: ${safe(p.sku)}`:""}<br><span class="small">${safe(p.category||"Uncategorized")} · Purchase ${money(p.purchasePrice||0)} · Sell ${money(p.sellingPrice||0)}</span><br><b>Stock: ${Number(p.stock)||0}</b> ${((Number(p.stock)||0)<=Number(p.minStock||0))?`<span style="color:#b45309">LOW STOCK</span>`:""}<div class="actions"><button class="green" onclick="addStock('${p.id}')">+ Stock</button><button class="secondary" onclick="editProduct('${p.id}')">Edit</button><button class="danger" onclick="removeRecord('${p.id}')">Delete</button></div></div>`).join("")||"No products added yet.";
+};
 window.renderAll=()=>{
 if(!currentUser)return;
 let sales=records.invoices.reduce((s,r)=>s+totalPaid(r),0),expenses=records.expenses.reduce((s,r)=>s+(Number(r.amount)||0),0),due=records.invoices.reduce((s,r)=>s+invoiceDue(r),0);
 $("dSales").textContent=money(sales);$("dExpenses").textContent=money(expenses);$("dProfit").textContent=money(sales-expenses);$("dCustomers").textContent=records.customers.length;$("dInvoices").textContent=records.invoices.length;$("dDue").textContent=money(due);
+let stockUnits=records.products.reduce((sum,p)=>sum+(Number(p.stock)||0),0),lowCount=records.products.filter(p=>(Number(p.stock)||0)<=Number(p.minStock||0)).length,inventoryValue=records.products.reduce((sum,p)=>sum+(Number(p.stock)||0)*(Number(p.purchasePrice)||0),0);$("dProducts").textContent=records.products.length;$("dStockUnits").textContent=stockUnits;$("dLowStock").textContent=lowCount;$("dInventoryValue").textContent=money(inventoryValue);renderProducts();
 $("recentInvoices").innerHTML=records.invoices.slice(-5).reverse().map(r=>`<div class="item">${safe(r.number)} · ${safe(r.customer)}<br><b>${money(invoiceTotal(r))}</b></div>`).join("")||t("noInvoice");
 renderCustomers();
 $("invoiceList").innerHTML=records.invoices.slice().reverse().map(r=>`
@@ -747,7 +804,7 @@ $("reportContent").innerHTML=`
 <p>${t("estimatedProfit")}: <b>${money(sales-expenses)}</b></p>`;
 };
 window.downloadBackup=()=>{
-let data={version:4,createdAt:new Date().toISOString(),profile,records};
+let data={version:5,createdAt:new Date().toISOString(),profile,records};
 let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
 let url=URL.createObjectURL(blob),a=document.createElement("a");
 a.href=url;a.download="solobiz-v4-backup.json";a.click();URL.revokeObjectURL(url)
@@ -757,7 +814,7 @@ let file=$("restoreFile").files[0];if(!file)return alert(t("restoreChoose"));
 if(!confirm(t("restoreConfirm")))return;
 try{
 let data=JSON.parse(await file.text());if(!data.records)throw Error("Invalid SoloBiz backup");
-for(let key of ["customers","invoices","quotations","expenses"]){
+for(let key of ["customers","invoices","quotations","expenses","products"]){
 for(let r of (data.records[key]||[])){let copy={...r};delete copy.id;await saveRecord(key,copy)}
 }
 if(data.profile){
