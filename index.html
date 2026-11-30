@@ -76,6 +76,52 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 .startup-primary,.startup-secondary{width:100%;padding:13px;border-radius:11px;font-size:14px;margin:5px 0}.startup-primary{background:linear-gradient(90deg,#f97316,#fb8b26);box-shadow:0 7px 16px #f9731625}.startup-secondary{background:#17263f}.startup-forgot{display:block;background:transparent;color:#64748b;padding:8px;margin:3px auto;font-size:12px}.startup-msg{min-height:16px;text-align:center;margin:6px 0 0;color:#b45309}.startup-footer{display:flex;justify-content:space-between;gap:10px;padding:10px 18px 15px;color:#94a3b8;font-size:10px;background:white}
 @media(max-width:420px){#authBox.startup-shell{margin:10px;border-radius:20px}.startup-hero{padding:20px 17px 22px}.startup-title{font-size:27px}.startup-heading{font-size:19px}.startup-features{padding:12px 9px}.startup-auth{padding:17px 16px 12px}.startup-footer{padding:9px 14px 13px}}
 
+
+/* V4 MOBILE BUSINESS APP DASHBOARD REDESIGN */
+:root{--orange:#f97316;--dark:#14233b;--bg:#f3f6fb;--muted:#64748b;--white:#fff}
+body{background:#f3f6fb;color:#162338;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+#app{max-width:980px;margin:0 auto}
+#app>header{background:linear-gradient(130deg,#14233b,#203b61);color:#fff;min-height:unset;padding:15px 16px 14px;border-radius:0 0 22px 22px;box-shadow:0 8px 22px rgba(17,36,65,.14);display:block;text-align:left}
+#app .header-brand{text-align:left;position:relative;padding-right:82px}
+#app header h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
+#app .tagline{font-size:12px;color:#d4dfef;margin-top:4px;line-height:1.35}
+#app #headerShop{color:#ffd3a8;margin-top:3px;font-weight:600}
+#app .header-controls{justify-content:flex-start;margin-top:12px;gap:8px}
+#app .header-controls select{min-width:0;width:auto;max-width:47%;font-size:12px;padding:8px 10px;border-radius:10px;border:1px solid #536b8d;background:#fff;color:#17243a}
+#app .logout-btn{right:14px;top:14px;background:#fff;color:#20334e;border-radius:10px;padding:9px 12px;font-size:12px;box-shadow:none}
+#nav{position:sticky;top:0;display:flex;gap:7px;padding:9px 10px;background:#f3f6fb;border-bottom:1px solid #e2e8f0;z-index:10;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+#nav button{flex:0 0 auto;white-space:nowrap;border-radius:11px;padding:10px 13px;background:#fff;color:#334155;border:1px solid #e2e8f0;font-size:13px;font-weight:700;box-shadow:0 2px 5px rgba(15,23,42,.04)}
+#nav button.active{background:#f97316;color:white;border-color:#f97316;box-shadow:0 4px 10px rgba(249,115,22,.18)}
+.page{padding:6px 0 22px}
+.page .card{margin:12px 12px 14px;padding:17px;border-radius:20px;border:1px solid #e8edf4;box-shadow:0 5px 18px rgba(15,23,42,.035)}
+.page h3{font-size:20px;letter-spacing:-.3px;margin:2px 0 16px;font-weight:800;color:#18263c}
+#dashboard .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dashboard .stat{min-height:98px;padding:14px;border-radius:16px;background:linear-gradient(145deg,#fff8f1,#fff1e5);border:1px solid #ffead7;display:flex;flex-direction:column;justify-content:space-between;color:#475569;font-size:13px;line-height:1.35}
+#dashboard .stat b{font-size:21px;color:#17243a;margin-top:8px;font-weight:800;line-height:1.2}
+#dashboard .stat:nth-child(1){background:linear-gradient(145deg,#eff6ff,#eaf2ff);border-color:#dbeafe}
+#dashboard .stat:nth-child(3){background:linear-gradient(145deg,#ecfdf5,#e8f8f0);border-color:#d1fae5}
+#dashboard .stat:nth-child(6){background:linear-gradient(145deg,#fff7ed,#ffedd5);border-color:#fed7aa}
+#dashboard .stat:nth-child(9){background:linear-gradient(145deg,#fff1f2,#ffe4e6);border-color:#fecdd3}
+#dashboard .stat:nth-child(10){background:linear-gradient(145deg,#f5f3ff,#ede9fe);border-color:#ddd6fe}
+#recentInvoices .item,.item{border:1px solid #e7edf5;border-radius:14px;background:#fff;padding:13px;margin:9px 0}
+button{border-radius:11px}
+input,select,textarea{border-radius:11px;border-color:#dce4ef}
+@media(max-width:480px){
+#app>header{padding:13px 14px 12px;border-radius:0 0 18px 18px}
+#app .header-brand{padding-right:78px}
+#app header h2{font-size:20px}
+#app .tagline{font-size:11px}
+#app .header-controls select{font-size:12px;padding:8px 9px}
+#nav{gap:6px;padding:8px}
+#nav button{padding:9px 11px;font-size:12px}
+.page .card{margin:10px;padding:15px;border-radius:17px}
+.page h3{font-size:18px;margin-bottom:13px}
+#dashboard .grid{gap:8px}
+#dashboard .stat{min-height:88px;padding:11px;border-radius:13px;font-size:12px}
+#dashboard .stat b{font-size:19px}
+}
+@media(min-width:700px){#dashboard .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -144,15 +190,15 @@ td,th{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
 </header>
 
 <nav id="nav">
-<button class="active" onclick="showPage('dashboard',this)" data-i18n="dashboard">Dashboard</button>
-<button onclick="showPage('profile',this)" data-i18n="profile">Profile</button>
-<button onclick="showPage('customers',this)" data-i18n="customers">Customers</button>
+<button class="active" onclick="showPage('dashboard',this)" data-i18n="dashboard">▦ Dashboard</button>
+<button onclick="showPage('profile',this)" data-i18n="profile">👤 Profile</button>
+<button onclick="showPage('customers',this)" data-i18n="customers">👥 Customers</button>
 <button onclick="showPage('products',this)">📦 Products / Stock</button>
-<button onclick="showPage('invoice',this)" data-i18n="invoice">Invoice</button>
-<button onclick="showPage('quotation',this)" data-i18n="quotation">Quotation</button>
-<button onclick="showPage('expenses',this)" data-i18n="expenses">Expenses</button>
-<button onclick="showPage('reports',this)" data-i18n="reports">Reports</button>
-<button onclick="showPage('backup',this)" data-i18n="backup">Backup</button>
+<button onclick="showPage('invoice',this)" data-i18n="invoice">🧾 Invoice</button>
+<button onclick="showPage('quotation',this)" data-i18n="quotation">📄 Quotation</button>
+<button onclick="showPage('expenses',this)" data-i18n="expenses">💸 Expenses</button>
+<button onclick="showPage('reports',this)" data-i18n="reports">📊 Reports</button>
+<button onclick="showPage('backup',this)" data-i18n="backup">☁️ Backup</button>
 </nav>
 
 <section id="dashboard" class="page active">
